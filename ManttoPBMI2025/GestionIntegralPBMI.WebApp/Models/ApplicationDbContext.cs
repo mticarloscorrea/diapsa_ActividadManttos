@@ -1,0 +1,1 @@
+// Archivo eliminado: Este contexto ahora está en GestionIntegralPBMI.Infraestructure.Data.AppDbContext

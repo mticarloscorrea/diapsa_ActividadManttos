@@ -1,0 +1,10 @@
+.card {
+    margin-bottom: 20px;
+    background-color: var(--neutral-container-light);
+    border-color: var(--neutral-light);
+}
+
+.card .display-4 {
+    font-size: 3rem;
+    color: var(--primary);
+}

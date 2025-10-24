@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsreports" targetNamespace="http://tempuri.org/dsreports.xsd" xmlns:mstns="http://tempuri.org/dsreports.xsd" xmlns="http://tempuri.org/dsreports.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsreports" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="dsreports" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="dsreports">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="ResultCalculo" msprop:Generator_RowEvHandlerName="ResultCalculoRowChangeEventHandler" msprop:Generator_RowDeletedName="ResultCalculoRowDeleted" msprop:Generator_RowDeletingName="ResultCalculoRowDeleting" msprop:Generator_RowEvArgName="ResultCalculoRowChangeEvent" msprop:Generator_TablePropName="ResultCalculo" msprop:Generator_RowChangedName="ResultCalculoRowChanged" msprop:Generator_RowChangingName="ResultCalculoRowChanging" msprop:Generator_TableClassName="ResultCalculoDataTable" msprop:Generator_RowClassName="ResultCalculoRow" msprop:Generator_TableVarName="tableResultCalculo" msprop:Generator_UserTableName="ResultCalculo">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ClaveActivo" msprop:Generator_ColumnPropNameInRow="ClaveActivo" msprop:Generator_ColumnPropNameInTable="ClaveActivoColumn" msprop:Generator_ColumnVarNameInTable="columnClaveActivo" msprop:Generator_UserColumnName="ClaveActivo" type="xs:string" minOccurs="0" />
+                 <xs:element name="DescripcionActivo" type="xs:string" minOccurs="0"/>
+              <xs:element name="IdInstalacionUT" type="xs:string" minOccurs="0"/>
+              <xs:element name="DescripcionInstalacionSAP" type="xs:string" minOccurs="0"/>
+              <xs:element name="NumeroSAPEquipo" type="xs:string" minOccurs="0"/>
+              <xs:element name="DescripcionTipoEquipo" type="xs:string" minOccurs="0"/>
+              <xs:element name="DescripcionEquipo" type="xs:string" minOccurs="0"/>
+              <xs:element name="DescripcionTipoMantenimiento" type="xs:string" minOccurs="0"/>
+              <xs:element name="DescripcionActividadPrincipal" type="xs:string" minOccurs="0"/>
+              <xs:element name="DescripcionSubactividad" type="xs:string" minOccurs="0"/>
+              <xs:element name="ANIO" type="xs:string" minOccurs="0"/>
+              <xs:element name="PRECIO_UNIT_ADM" type="xs:decimal" minOccurs="0"/>
+              <xs:element name="FRECUENCIA" type="xs:string" minOccurs="0"/>
+              <xs:element name="FECHA_INICIO" type="xs:dateTime" minOccurs="0"/>
+              <xs:element name="FechaCorregido" type="xs:dateTime" minOccurs="0"/>
+              <xs:element name="FECHA_CALCULO" type="xs:dateTime" minOccurs="0"/>
+              <xs:element name="PERIODO_CALCULADO" type="xs:string" minOccurs="0"/>
+              <xs:element name="ENE_PESOS" type="xs:decimal" minOccurs="0"/>
+              <xs:element name="FEB_PESOS" type="xs:decimal" minOccurs="0"/>
+              <xs:element name="MAR_PESOS" type="xs:decimal" minOccurs="0"/>
+              <xs:element name="ABR_PESOS" type="xs:decimal" minOccurs="0"/>
+              <xs:element name="MAY_PESOS" type="xs:decimal" minOccurs="0"/>
+              <xs:element name="JUN_PESOS" type="xs:decimal" minOccurs="0"/>
+              <xs:element name="JUL_PESOS" type="xs:decimal" minOccurs="0"/>
+              <xs:element name="AGO_PESOS" type="xs:decimal" minOccurs="0"/>
+              <xs:element name="SEP_PESOS" type="xs:decimal" minOccurs="0"/>
+              <xs:element name="OCT_PESOS" type="xs:decimal" minOccurs="0"/>
+              <xs:element name="NOV_PESOS" type="xs:decimal" minOccurs="0"/>
+              <xs:element name="DIC_PESOS" type="xs:decimal" minOccurs="0"/>
+              <xs:element name="ENE_MANTTO" type="xs:string" minOccurs="0"/>
+              <xs:element name="FEB_MANTTO" type="xs:string" minOccurs="0"/>
+              <xs:element name="MAR_MANTTO" type="xs:string" minOccurs="0"/>
+              <xs:element name="ABR_MANTTO" type="xs:string" minOccurs="0"/>
+              <xs:element name="MAY_MANTTO" type="xs:string" minOccurs="0"/>
+              <xs:element name="JUN_MANTTO" type="xs:string" minOccurs="0"/>
+              <xs:element name="JUL_MANTTO" type="xs:string" minOccurs="0"/>
+              <xs:element name="AGO_MANTTO" type="xs:string" minOccurs="0"/>
+              <xs:element name="SEP_MANTTO" type="xs:string" minOccurs="0"/>
+              <xs:element name="OCT_MANTTO" type="xs:string" minOccurs="0"/>
+              <xs:element name="NOV_MANTTO" type="xs:string" minOccurs="0"/>
+              <xs:element name="DIC_MANTTO" type="xs:string" minOccurs="0"/>
+		  </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

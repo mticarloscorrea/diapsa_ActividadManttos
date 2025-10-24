@@ -1,0 +1,205 @@
+﻿@{
+    ViewData["Title"] = "Catálogo de Instalaciones";
+}
+
+@* Header con breadcrumb reutilizable para catálogos *@
+<div class="header-mosaic bg-white rounded shadow-sm mb-4 p-0">
+    <nav aria-label="breadcrumb" class="px-4 pt-3">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="/">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="/Home/CatalogsMenu">Catálogos</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Instalaciones</li>
+        </ol>
+    </nav>
+    <div class="px-4 pb-4 pt-2">
+        <h2 class="fw-bold mb-1">Catálogo de Instalaciones</h2>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <hr />
+        <div class="row justify-content-end">
+            <div class="row mb-2 g-2">
+                <div class="col-12">
+                    <label class="form-label">Archivo</label>
+                    <div class="input-group">
+                        <input type="file" class="form-control" id="archivo" name="archivo" accept=".xlsx,.xls,.csv">
+                        <button type="button" class="btn btn-success" id="btnCargarArchivo">Cargar Archivo</button>
+                        <button type="button" class="btn btn-outline-info" id="btnDescargarFormato">Descargar Plantilla</button>
+                    </div>
+                    <small class="form-text text-muted">Plantilla de Carga de Instalaciones.</small>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <button class="btn btn-primary mb-2 w-100" onclick="CatInstalacionIndex.abrirModalAgregar()">
+                    <i class="ri-add-line align-middle"></i> Agregar
+                </button>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover table-striped w-100" id="tabla-instalaciones">
+                <thead class="table-light">
+                    <tr>
+                        <th>UT</th>
+                        <th>Activo</th>
+                        <th>Descripción SAP</th>
+                        <th>Entidad</th>
+                        <th>Proceso</th>
+                        <th>Tipo</th>
+                        <th>Opciones</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>        
+    </div>
+</div>
+
+<!-- MODAL AGREGAR -->
+<div class="modal fade" id="modal-agregar" tabindex="-1">
+    <div class="modal-dialog">
+        <form id="form-agregar" class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Agregar Instalación</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body row g-2">
+                <div class="col-12">
+                    <label>UT</label>
+                    <input name="IdInstalacionUT" class="form-control" required />
+                </div>
+                <div class="col-12">
+                    <label>Activo</label>
+                    <select name="IdActivo" class="form-select" required></select>
+                </div>
+                <div class="col-12">
+                    <label>Descripción SAP</label>
+                    <input name="DescripcionInstalacionSAP" class="form-control" required />
+                </div>
+                <div class="col-12">
+                    <label>Nombre Corto</label>
+                    <input name="NombreCortoInstalacion" class="form-control" />
+                </div>
+                <div class="col-6">
+                    <label>Proceso</label>
+                    <select name="Proceso" class="form-select" required></select>
+                </div>
+                <div class="col-6">
+                    <label>Tipo</label>
+                    <select name="TipoInstalacion" class="form-select" required></select>
+                </div>
+                <div class="col-6">
+                    <label>Condición Operativa</label>
+                    <select name="CondicionOperativa" class="form-select" required></select>
+                </div>
+                <div class="col-6">
+                    <label>Entidad Federativa</label>
+                    <select name="EntidadFederativa" class="form-select" required></select>
+                </div>
+                <div class="col-6">
+                    <label>Latitud</label>
+                    <input name="Latitud" class="form-control" />
+                </div>
+                <div class="col-6">
+                    <label>Longitud</label>
+                    <input name="Longitud" class="form-control" />
+                </div>
+                <div class="col-12">
+                    <label>Quien Administra</label>
+                    <input name="QuienAdministra" class="form-control" />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <button class="btn btn-primary" type="submit">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="loader-overlay" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(255,255,255,0.7);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+    <div class="spinner-border text-primary" style="width:4rem;height:4rem;" role="status">
+        <span class="visually-hidden">Procesando...</span>
+    </div>
+    <div class="fw-bold mt-3 text-primary">Procesando archivo, por favor espere...</div>
+</div>
+
+<!-- Toast para errores -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+    <div id="toastError" class="toast align-items-center text-bg-danger border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                <span id="toastErrorMsg"></span>
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL EDITAR -->
+<div class="modal fade" id="modal-editar" tabindex="-1">
+    <div class="modal-dialog">
+        <form id="form-editar" class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Editar Instalación</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body row g-2">
+                <input type="hidden" name="Id" />
+                <div class="col-12">
+                    <label>UT</label>
+                    <input name="IdInstalacionUT" class="form-control" required />
+                </div>
+                <div class="col-12">
+                    <label>Activo</label>
+                    <select name="IdActivo" class="form-select" required></select>
+                </div>
+                <div class="col-12">
+                    <label>Descripción SAP</label>
+                    <input name="DescripcionInstalacionSAP" class="form-control" required />
+                </div>
+                <div class="col-12">
+                    <label>Nombre Corto</label>
+                    <input name="NombreCortoInstalacion" class="form-control" />
+                </div>
+                <div class="col-6">
+                    <label>Proceso</label>
+                    <select name="Proceso" class="form-select" required></select>
+                </div>
+                <div class="col-6">
+                    <label>Tipo</label>
+                    <select name="TipoInstalacion" class="form-select" required></select>
+                </div>
+                <div class="col-6">
+                    <label>Condición Operativa</label>
+                    <select name="CondicionOperativa" class="form-select" required></select>
+                </div>
+                <div class="col-6">
+                    <label>Entidad Federativa</label>
+                    <select name="EntidadFederativa" class="form-select" required></select>
+                </div>
+                <div class="col-6">
+                    <label>Latitud</label>
+                    <input name="Latitud" class="form-control" />
+                </div>
+                <div class="col-6">
+                    <label>Longitud</label>
+                    <input name="Longitud" class="form-control" />
+                </div>
+                <div class="col-12">
+                    <label>Quien Administra</label>
+                    <input name="QuienAdministra" class="form-control" />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <button class="btn btn-primary" type="submit">Actualizar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/app/catalogos/catinstalacion/index.js" asp-append-version="true"></script>
+    
+}

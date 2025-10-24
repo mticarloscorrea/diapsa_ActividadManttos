@@ -1,0 +1,99 @@
+@{
+    ViewData["Title"] = "Carga Masiva de Autorizaciones";
+    var breadcrumb = new List<(string Text, string? Url)>{
+        ("Inicio", "/"),
+        ("Carga Masiva de Autorizaciones", null)
+    };
+}
+
+@await Html.PartialAsync("~/Views/Shared/_HeaderMosaic.cshtml", ("Carga Masiva de Autorizaciones", breadcrumb))
+
+<div class="card">
+    <div class="card-body">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+            <div class="mb-2 mb-md-0">
+            </div>
+            <div class="fw-bold fs-4"> </div>
+        </div>
+
+
+        <form id="form-carga-pronostico-pot" class="mx-auto" style="max-width: 1080px; min-width: 320px; overflow-x: hidden;">
+            <div class="row mb-3">
+                <div class="col-md-3">
+                    <label for="filtroSubdireccion" class="form-label">Región</label>
+                    <select id="filtroSubdireccion" name="Region" class="form-select" required>
+                        <option value="">Seleccione...</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="filtroActivo" class="form-label">Activo</label>
+                    <select id="filtroActivo" name="Activo" class="form-select" required>
+                        <option value="">Seleccione...</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="filtroInstalacion" class="form-label">Instalacion</label>
+                    <select id="filtroInstalacion" name="Instalacion" class="form-select" required>
+                        <option value="">Seleccione...</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row mb-2">
+                <div class="col-md-3">
+                    <label for="filtroAnio" class="form-label">Año</label>
+                    <select id="filtroAnio" name="Year" class="form-select" required>
+                        <option value="">Seleccione...</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="filtroPot" class="form-label">Pot</label>
+                    <select id="filtroPot" name="Pot" class="form-select" required>
+                        <option value="">Seleccione...</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-3">
+                    <button type="button" class="btn btn-outline-info" id="btnDescargarFormato">Descargar Plantilla</button>
+                </div>
+            </div>
+
+            <div class="row mb-3 g-2">
+                <div class="col-12">
+                    <label class="form-label">Archivo</label>
+                    <div class="input-group">
+                        <input type="file" class="form-control" id="archivo" name="archivo" accept=".xlsx,.xls">
+                        <button type="button" class="btn btn-success" id="btnCargarArchivo">Cargar Archivo</button>
+                    </div>
+                    <small class="form-text text-muted">Plantilla de Carga Masiva para Autorizaciones.</small>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="loader-overlay" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(255,255,255,0.7);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+    <div class="spinner-border text-primary" style="width:4rem;height:4rem;" role="status">
+        <span class="visually-hidden">Procesando...</span>
+    </div>
+    <div class="fw-bold mt-3 text-primary">Procesando archivo, por favor espere...</div>
+</div>
+
+<!-- Toast para errores -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+    <div id="toastError" class="toast align-items-center text-bg-danger border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                <span id="toastErrorMsg"></span>
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/app/PBMI/Autorizaciones/index.js" asp-append-version="true"></script>
+}

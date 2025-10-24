@@ -1,0 +1,61 @@
+@model List<GestionIntegralPBMI.Infraestructure.CAT_FECHAS_POT>
+@{
+    ViewData["Title"] = "Asignación Fecha POT";
+    int anio = ViewBag.Anio ?? DateTime.Now.Year;
+
+    int tipo = ViewBag.Tipo ?? 0;
+}
+<div class="header-mosaic bg-white rounded shadow-sm mb-4 p-0">
+    <nav aria-label="breadcrumb" class="px-4 pt-3">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="/">Inicio</a></li>
+          
+            <li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]</li>
+        </ol>
+    </nav>
+    <div class="px-4 pb-4 pt-2">
+        <h2 class="fw-bold mb-1">@ViewData["Title"]</h2>
+    </div>
+</div>
+
+
+
+    <div class="card">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                    <label for="comboAnio" class="form-label">Seleccionar Año:</label>
+                    <select id="comboAnio" class="form-select"></select>
+                </div>
+            </div>
+
+            <ul class="nav nav-tabs" id="potTabs" role="tablist">
+                <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tab-optimizar" role="tab">Optimizar</a></li>
+                <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-autorizar" role="tab">Autorizar</a></li>
+                <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-registro" role="tab">Registro</a></li>
+            </ul>
+
+            <div class="tab-content border p-3 mt-2">
+                <div class="tab-pane fade show active" id="tab-optimizar" role="tabpanel" data-tipo="3">
+                    <div class="contenido-tab" id="contenido-3"></div>
+                </div>
+                <div class="tab-pane fade" id="tab-autorizar" role="tabpanel" data-tipo="1">
+                    <div class="contenido-tab" id="contenido-1"></div>
+                </div>
+                <div class="tab-pane fade" id="tab-registro" role="tabpanel" data-tipo="2">
+                    <div class="contenido-tab" id="contenido-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+@section Scripts {
+    <!-- Flatpickr -->
+   @*  <link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script> *@
+@*     <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script> *@
+
+    <!-- JS módulo -->
+    <script src="~/app/fechaspot/fechaspot.js" asp-append-version="true"></script>
+}

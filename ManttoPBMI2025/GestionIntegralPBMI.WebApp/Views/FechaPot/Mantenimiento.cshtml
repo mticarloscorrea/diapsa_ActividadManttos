@@ -1,0 +1,155 @@
+@{
+    ViewData["Title"] = "Carga Masiva Programa de Mantenimiento";
+    var breadcrumb = new List<(string Text, string? Url)>{
+        ("Inicio", "/"),
+        ("Catálogos", "/Home/CatalogsMenu"),
+        ("Carga Programa de Mantenimiento", null)
+    };
+}
+
+@await Html.PartialAsync("~/Views/Shared/_HeaderMosaic.cshtml", ("Carga Masiva Programa de Mantenimiento", breadcrumb))
+
+<div class="card">
+    <div class="card-body">
+        <form id="form-carga-masiva" enctype="multipart/form-data" autocomplete="off">
+            <div class="row mb-3">
+                <div class="col-md-3">
+                    <label for="cmbRegion" class="form-label">Región</label>
+                    <select id="cmbRegion" name="Region" class="form-select" required>
+                        <option value="">Seleccione...</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="cmbActivo" class="form-label">Activo</label>
+                    <select id="cmbActivo" name="Activo" class="form-select" required>
+                        <option value="">Seleccione...</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label for="cmbYear" class="form-label">Año</label>
+                    <select id="cmbYear" name="Year" class="form-select" required>
+                        <option value="">Seleccione...</option>
+                    </select>
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <input type="file" id="filePrograma" name="Archivo" class="form-control me-2" required />
+                    <button type="button" class="btn btn-outline-primary" id="btnValidar">
+                        <i class="ri-search-eye-line"></i> Validar
+                    </button>
+                    <button type="submit" class="btn btn-success ms-2" id="btnGuardar" disabled>
+                        <i class="ri-save-3-line"></i> Guardar
+                    </button>
+                    <button type="button" class="btn btn-secondary ms-2" id="btnDescargar">
+                        <i class="ri-download-2-line"></i> Descargar
+                    </button>
+                </div>
+            </div>
+        </form>
+        <hr />
+        <div class="table-responsive">
+            <table class="table table-bordered table-sm align-middle" id="tabla-programa-mante">
+                <thead class="table-light">
+                    <tr>
+                        <th>Estatus</th>
+                        <th>UT Instalación</th>
+                        <th>Actividad</th>
+                        <th>Año</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Filas dinámicas -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de advertencia -->
+<div class="modal fade" id="modalAdvertencia" tabindex="-1" aria-labelledby="modalAdvertenciaLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalAdvertenciaLabel"><i class="ri-alert-line text-warning me-2"></i>Advertencia</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                El proceso que está por iniciar puede tardar varios minutos. ¿Desea continuar?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="btnContinuarAdvertencia">Continuar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de mensajes -->
+<div class="modal fade" id="modalMensaje" tabindex="-1" aria-labelledby="modalMensajeLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalMensajeLabel"><i class="ri-information-line text-info me-2"></i>Aviso</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body" id="contenidoMensaje">
+                <!-- Mensaje dinámico -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Aceptar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/app/mantenimiento/carga-masiva.js" asp-append-version="true"></script>
+    <script>
+        $(function () {
+            // Validar archivo y mostrar datos
+            $('#btnValidar').on('click', function (e) {
+                e.preventDefault();
+                var formData = new FormData($('#form-carga-masiva')[0]);
+                $.ajax({
+                    url: '/FechaPot/ValidarArchivo',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function (res) {
+                        if (res.exito) {
+                            $('#btnGuardar').prop('disabled', false);
+                            renderTabla(res.datos);
+                        } else {
+                            $('#btnGuardar').prop('disabled', true);
+                            renderTabla([]);
+                            alert(res.mensaje);
+                        }
+                    },
+                    error: function (xhr) {
+                        $('#btnGuardar').prop('disabled', true);
+                        renderTabla([]);
+                        alert(xhr.responseText || 'Error al validar el archivo');
+                    }
+                });
+            });
+            function renderTabla(datos) {
+                var $tbody = $('#tabla-programa-mante tbody');
+                $tbody.empty();
+                if (!datos || datos.length === 0) {
+                    $tbody.append('<tr><td colspan="4" class="text-center">Sin datos</td></tr>');
+                    return;
+                }
+                datos.forEach(function (row) {
+                    // Usar nombres camelCase por el serializador de .NET
+                    var color = row.estatus === 'Correcto' ? 'table-success' : 'table-danger';
+                    $tbody.append('<tr class="' + color + '">' +
+                        '<td>' + (row.estatus ?? '') + '</td>' +
+                        '<td>' + (row.ut_INSTALACION ?? '') + '</td>' +
+                        '<td>' + (row.actividad ?? '') + '</td>' +
+                        '<td>' + (row.anio ?? '') + '</td>' +
+                        '</tr>');
+                });
+            }
+        });
+    </script>
+}

@@ -1,0 +1,85 @@
+@{
+    ViewData["Title"] = "Carga Masiva Actividad";
+    var breadcrumb = new List<(string Text, string? Url)>{
+        ("Inicio", "/"),
+        ("Carga Masiva Actividades", null)
+    };
+}
+
+@await Html.PartialAsync("~/Views/Shared/_HeaderMosaic.cshtml", ("Carga Masiva Actividades", breadcrumb))
+
+<div class="card">
+    <div class="card-body">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+            <div class="mb-2 mb-md-0">
+            </div>
+        </div>
+
+        <form id="form-carga-categoria" class="mx-auto">
+            <form class="row mb-4">
+                <div class="col-md-3">
+                    <label for="filtroCategoria" class="form-label">Categoria</label>
+                    <select id="filtroCategoria" name="Categoria" class="form-select" required>
+                        <option value="">Seleccione...</option>
+                    </select>
+                </div>
+            </form>
+        </form>
+
+
+        <form id="form-carga-pronostico-pot" class="mx-auto">
+            <div class="row mb-3 g-2">
+                <div class="col-12">
+                    <label class="form-label">Archivo</label>
+                    <div class="input-group">
+                        <input type="file" class="form-control" id="archivo" name="archivo" accept=".xlsx,.xls,.csv">
+                        <button type="button" class="btn btn-success" id="btnCargarArchivo">Cargar Archivo</button>
+                        <button type="button" class="btn btn-outline-info" id="btnDescargarFormato">Descargar Plantilla</button>
+
+                    </div>
+                    <small class="form-text text-muted">Plantilla de Carga de Actividades.</small>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-hover table-striped w-100" id="tabla-pbmi">
+        <thead class="table-light">
+            <tr>
+                <th>Id</th>
+                <th>Nombre Categoria</th>
+                <th>Tipo Equipo</th>
+                <th>Tipo Mantenimiento</th>
+                <th>Clase Actividad</th>
+                <th>Descripcion</th>
+                <th>Unidad Medida Actividad</th>
+            </tr>
+        </thead>
+    </table>
+</div>
+
+<div id="loader-overlay" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(255,255,255,0.7);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+    <div class="spinner-border text-primary" style="width:4rem;height:4rem;" role="status">
+        <span class="visually-hidden">Procesando...</span>
+    </div>
+    <div class="fw-bold mt-3 text-primary">Procesando archivo, por favor espere...</div>
+</div>
+
+<!-- Toast para errores -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+    <div id="toastError" class="toast align-items-center text-bg-danger border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                <span id="toastErrorMsg"></span>
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/app/CargaMasiva/Actividades/index.js" asp-append-version="true"></script>
+}

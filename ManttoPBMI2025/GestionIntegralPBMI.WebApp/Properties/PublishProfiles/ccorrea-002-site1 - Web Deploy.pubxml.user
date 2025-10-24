@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Este archivo se usa en el proceso de publicación y empaquetado del proyecto web. Para personalizar el comportamiento de este proceso,
+edite el archivo MSBuild. Visite https://go.microsoft.com/fwlink/?LinkID=208121 para obtener más información. 
+-->
+<Project>
+  <PropertyGroup>
+    <TimeStampOfAssociatedLegacyPublishXmlFile />
+    <EncryptedPassword />
+<<<<<<< HEAD
+    <History>True|2025-05-04T01:27:13.0027821Z||;True|2025-04-29T15:13:13.5309779-06:00||;False|2025-04-29T15:08:55.9485369-06:00||;True|2025-04-28T13:03:18.1248017-06:00||;</History>
+=======
+    <History>True|2025-05-04T20:17:37.1283678Z||;False|2025-05-04T14:15:48.7421394-06:00||;True|2025-04-29T15:13:13.5309779-06:00||;False|2025-04-29T15:08:55.9485369-06:00||;True|2025-04-28T13:03:18.1248017-06:00||;</History>
+>>>>>>> 4e49fda4640e52ded1bcd72bde171970c3a6cf35
+    <LastFailureDetails />
+  </PropertyGroup>
+</Project>

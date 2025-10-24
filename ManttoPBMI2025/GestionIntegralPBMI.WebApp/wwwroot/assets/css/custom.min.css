@@ -1,0 +1,28 @@
+/*# sourceMappingURL=custom.min.css.map */
+
+.header-mosaic {
+    box-shadow: 0 2px 12px 0 rgba(44,62,80,.07);
+    background: #fff;
+    border-radius: 0.75rem;
+    margin-bottom: 1.5rem;
+    padding: 0;
+}
+.header-mosaic nav[aria-label="breadcrumb"] {
+    padding-left: 1.5rem;
+    padding-top: 1rem;
+}
+.header-mosaic .breadcrumb {
+    background: transparent;
+    margin-bottom: 0;
+    font-size: 1rem;
+}
+.header-mosaic .breadcrumb-item + .breadcrumb-item::before {
+    color: #adb5bd;
+}
+.header-mosaic h2 {
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+.header-mosaic .text-muted {
+    margin-bottom: 0.5rem;
+}

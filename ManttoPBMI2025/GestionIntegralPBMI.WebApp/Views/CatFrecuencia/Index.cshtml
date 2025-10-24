@@ -1,0 +1,107 @@
+﻿@{
+    ViewData["Title"] = "Catálogo de Frecuencia";
+}
+
+@* Header con breadcrumb reutilizable para catálogos *@
+<div class="header-mosaic bg-white rounded shadow-sm mb-4 p-0">
+    <nav aria-label="breadcrumb" class="px-4 pt-3">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="/">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="/Home/CatalogsMenu">Catálogos</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Frecuencias</li>
+        </ol>
+    </nav>
+    <div class="px-4 pb-4 pt-2">
+        <h2 class="fw-bold mb-1">Catálogo de Frecuencias</h2>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="row justify-content-end">
+            <div class="col-md-2">
+                <button class="btn btn-primary mb-2 w-100" onclick="CatFrecuenciaIndex.abrirModalAgregar()">
+                    <i class="ri-add-line align-middle"></i> Agregar
+                </button>
+            </div>
+        </div>
+        @* <button class="btn btn-success mb-3" onclick="CatFrecuenciaIndex.abrirModalAgregar()">Agregar</button> *@
+        <table class="table table-bordered" id="tabla-frecuencia">
+            <thead>
+                <tr>
+                    <th>Frecuencia</th>
+                    <th>Decimal</th>
+                    <th>Descripción GAM</th>
+                    <th>Usuario</th>
+                    <th>Fecha</th>
+                    <th>Opciones</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+</div>
+
+<!-- MODAL AGREGAR -->
+<div class="modal fade" id="modal-agregar" tabindex="-1">
+    <div class="modal-dialog">
+        <form id="form-agregar" class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Agregar Frecuencia</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-2">
+                    <label>Frecuencia</label>
+                    <input name="Frecuencia" type="text" class="form-control" required />
+                </div>
+                <div class="mb-2">
+                    <label>Frecuencia Decimal</label>
+                    <input name="FrecuenciaDecimal" type="number" class="form-control" step="any" />
+                </div>
+                <div class="mb-2">
+                    <label>Descripción GAM</label>
+                    <input name="FrecuenciaDescGAM" type="text" class="form-control" />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <button class="btn btn-primary" type="submit">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL EDITAR -->
+<div class="modal fade" id="modal-editar" tabindex="-1">
+    <div class="modal-dialog">
+        <form id="form-editar" class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Editar Frecuencia</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" name="Id" />
+                <div class="mb-2">
+                    <label>Frecuencia</label>
+                    <input name="Frecuencia" type="text" class="form-control" required />
+                </div>
+                <div class="mb-2">
+                    <label>Frecuencia Decimal</label>
+                    <input name="FrecuenciaDecimal" type="number" class="form-control" step="any" />
+                </div>
+                <div class="mb-2">
+                    <label>Descripción GAM</label>
+                    <input name="FrecuenciaDescGAM" type="text" class="form-control" />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <button class="btn btn-primary" type="submit">Actualizar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/app/catalogos/catfrecuencia/index.js" asp-append-version="true"></script>
+}

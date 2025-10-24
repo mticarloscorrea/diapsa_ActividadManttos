@@ -1,0 +1,129 @@
+@model GestionIntegralPBMI.WebApp.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Registro";
+    Layout = null;
+}
+
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+    }
+    body {
+        background: url('/images/FONDO.png') no-repeat center center fixed;
+        background-size: cover;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .register-container {
+        background: rgba(255, 255, 255, 0.97);
+        padding: 2.5rem;
+        border-radius: 1.25rem;
+        box-shadow: 0 6px 30px rgba(0, 0, 0, 0.25);
+        max-width: 430px;
+        width: 100%;
+    }
+    .logo-container {
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+    .logo-container img {
+        width: 120px;
+        height: auto;
+    }
+    .register-title {
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: #333;
+        text-align: center;
+        margin-bottom: 0.2rem;
+    }
+    .register-subtext {
+        text-align: center;
+        font-size: 0.95rem;
+        color: #666;
+        margin-bottom: 1.8rem;
+    }
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 1.2rem;
+    }
+    .form-label {
+        font-weight: 500;
+        color: #333;
+        margin-bottom: 0.4rem;
+        font-size: 0.95rem;
+    }
+    .form-control {
+        border-radius: 0.5rem;
+        font-size: 0.95rem;
+        padding: 0.6rem;
+        border: 1px solid #ccc;
+    }
+    .btn-primary {
+        background-color: #0078D7;
+        border-color: #0078D7;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        font-size: 1rem;
+        padding: 0.6rem;
+    }
+    .btn-primary:hover {
+        background-color: #005ea6;
+        border-color: #005ea6;
+    }
+</style>
+
+<div class="register-container">
+    <div class="logo-container">
+        <img src="/images/LOGO D-SISAM.PNG" alt="Logo D-SISAM" />
+    </div>
+    <div class="register-title">Registro de Usuario</div>
+    <div class="register-subtext">Completa el formulario para crear tu cuenta</div>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <div>@error.ErrorMessage</div>
+            }
+        </div>
+    }
+
+    <form asp-action="Register" method="post">
+        <div class="form-group">
+            <label asp-for="Email" class="form-label">Correo Electrónico</label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Password" class="form-label">Contraseña</label>
+            <input asp-for="Password" class="form-control" type="password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="ConfirmPassword" class="form-label">Confirmar Contraseña</label>
+            <input asp-for="ConfirmPassword" class="form-control" type="password" />
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Nombre" class="form-label">Nombre</label>
+            <input asp-for="Nombre" class="form-control" />
+            <span asp-validation-for="Nombre" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PemexId" class="form-label">ID de Pemex</label>
+            <input asp-for="PemexId" class="form-control" />
+            <span asp-validation-for="PemexId" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Registrarse</button>
+    </form>
+    <div class="text-center mt-4">
+        <p class="mb-0">¿Ya tienes cuenta? <a href="/Auth/Login" class="text-primary">Inicia sesión aquí</a></p>
+    </div>
+</div>

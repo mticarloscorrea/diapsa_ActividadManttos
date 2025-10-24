@@ -1,0 +1,143 @@
+@model IEnumerable<GestionIntegralPBMI.Infraestructure.EQUIPO>
+@{
+    ViewData["Title"] = "Catálogo de Equipos";
+}
+
+@* Header con breadcrumb reutilizable para catálogos *@
+<div class="header-mosaic bg-white rounded shadow-sm mb-4 p-0">
+    <nav aria-label="breadcrumb" class="px-4 pt-3">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="/">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="/Home/CatalogsMenu">Catálogos</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Equipos</li>
+        </ol>
+    </nav>
+    <div class="px-4 pb-4 pt-2">
+        <h2 class="fw-bold mb-1">Catálogo de Equipos</h2>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <hr />
+        <div class="row justify-content-end">
+            <div class="row mb-2 g-2">
+                <div class="col-12">
+                    <label class="form-label">Archivo</label>
+                    <div class="input-group">
+                        <input type="file" class="form-control" id="archivo" name="archivo" accept=".xlsx,.xls,.csv">
+                        <button type="button" class="btn btn-success" id="btnCargarArchivo">Cargar Archivo</button>
+                        <button type="button" class="btn btn-outline-info" id="btnDescargarFormato">Descargar Plantilla</button>
+                    </div>
+                    <small class="form-text text-muted">Plantilla de Carga de Equipos.</small>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <button type="button" class="btn btn-primary mb-2 w-100" onclick="TeamIndex.abrirModalAgregar()">
+                    <i class="ri-add-line align-middle"></i> Agregar
+                </button>
+            </div>
+        </div>
+
+        <!-- Modal Agregar/Editar Equipo -->
+        <div class="modal fade" id="modal-team" tabindex="-1" aria-labelledby="modalTeamLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <form id="form-team">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="modalTeamLabel">Agregar Equipo</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                        </div>
+                        <div class="modal-body">
+                            <input type="hidden" name="IdEquipo" />
+                            <div class="mb-3">
+                                <label for="NumeroSAPEquipo" class="form-label">SAP</label>
+                                <input type="text" class="form-control" name="NumeroSAPEquipo" required />
+                            </div>
+                            <div class="mb-3">
+                                <label for="DescripcionEquipo" class="form-label">Descripción</label>
+                                <input type="text" class="form-control" name="DescripcionEquipo" required />
+                            </div>
+                            <div class="mb-3">
+                                <label for="TagEquipo" class="form-label">Tag</label>
+                                <input type="text" class="form-control" name="TagEquipo" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="CondicionOperativa" class="form-label">Condición Operativa</label>
+                                <select name="CondicionOperativa" class="form-select" required></select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="IdTipoEquipo" class="form-label">Tipo de Equipo</label>
+                                <select name="IdTipoEquipo" class="form-select" required>
+                                    <option value="">Seleccione...</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="IdActivoProduccion" class="form-label">Activo Producción</label>
+                                <select name="IdActivoProduccion" class="form-select" required>
+                                    <option value="">Seleccione...</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="IdInstalacion" class="form-label">Instalación</label>
+                                <select name="IdInstalacion" class="form-select" required>
+                                    <option value="">Seleccione...</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-primary">Guardar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="loader-overlay" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(255,255,255,0.7);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+            <div class="spinner-border text-primary" style="width:4rem;height:4rem;" role="status">
+                <span class="visually-hidden">Procesando...</span>
+            </div>
+            <div class="fw-bold mt-3 text-primary">Procesando archivo, por favor espere...</div>
+        </div>
+
+        <!-- Toast para errores -->
+        <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+            <div id="toastError" class="toast align-items-center text-bg-danger border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        <span id="toastErrorMsg"></span>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Solo un contenedor para evitar doble scroll -->
+        <div>
+            <table id="tabla-team" class="table table-bordered table-hover  w-100">
+                <thead class="table-light">
+                    <tr>
+                        <th style="min-width: 60px;">Id</th>
+                        <th style="min-width: 120px;">SAP</th>
+                        <th style="min-width: 200px;">Descripción</th>
+                        <th style="min-width: 100px;">Tag</th>
+                        <th style="min-width: 120px;">Condición</th>
+                        <th style="min-width: 160px;">Instalación</th>
+                        <th style="min-width: 160px;">Tipo de Equipo</th>
+                        <th style="min-width: 160px;">Activo Producción</th>
+                        <th style="min-width: 110px;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <link href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/app/catalogos/team.js"></script>
+}

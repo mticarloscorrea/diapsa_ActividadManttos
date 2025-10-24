@@ -1,0 +1,75 @@
+@model GestionIntegralPBMI.Infraestructure.EQUIPO
+@{
+    ViewData["Title"] = Model.IdEquipo == 0 ? "Agregar Equipo" : "Editar Equipo";
+    var teamTypes = ViewBag.TeamTypes as IEnumerable<GestionIntegralPBMI.Infraestructure.CAT_TIPOS_EQUIPO>;
+    var instalaciones = ViewBag.Instalaciones as IEnumerable<GestionIntegralPBMI.Infraestructure.CAT_INSTALACIONE>;
+    var activos = ViewBag.ActivosProduccion as IEnumerable<GestionIntegralPBMI.Infraestructure.CAT_ACTIVO_PRODUCCION>;
+}
+<div class="card">
+    <div class="card-body">
+        <h2>@ViewData["Title"]</h2>
+        <hr />
+        <form asp-action="TeamItem" method="post">
+            @if (Model.IdEquipo != 0)
+            {
+                <input type="hidden" asp-for="IdEquipo" />
+            }
+            <input type="hidden" asp-for="FechaCreacion" />
+            <input type="hidden" asp-for="UsuarioCreacion" />
+            <input type="hidden" asp-for="FechaModificacion" />
+            <input type="hidden" asp-for="UsuarioModificacion" />
+            <div class="form-group">
+                <label>Número SAP Equipo</label>
+                <input asp-for="NumeroSAPEquipo" class="form-control" />
+                <span asp-validation-for="NumeroSAPEquipo" class="text-danger"></span>
+            </div>
+            <div class="form-group mt-2">
+                <label>Descripción</label>
+                <input asp-for="DescripcionEquipo" class="form-control" />
+                <span asp-validation-for="DescripcionEquipo" class="text-danger"></span>
+            </div>
+            <div class="form-group mt-2">
+                <label>Tag Equipo</label>
+                <input asp-for="TagEquipo" class="form-control" />
+                <span asp-validation-for="TagEquipo" class="text-danger"></span>
+            </div>
+            <div class="form-group mt-2">
+                <label>Condición Operativa</label>
+                <input asp-for="CondicionOperativa" class="form-control" />
+                <span asp-validation-for="CondicionOperativa" class="text-danger"></span>
+            </div>
+            <div class="form-group mt-2">
+                <label>Instalación</label>
+                <select asp-for="IdInstalacion" class="form-control" asp-items="@(new SelectList(instalaciones, "IdInstalacion", "DescripcionInstalacionSAP"))">
+                    <option value="">Seleccione...</option>
+                </select>
+                <span asp-validation-for="IdInstalacion" class="text-danger"></span>
+            </div>
+            <div class="form-group mt-2">
+                <label>Tipo de Equipo</label>
+                <select asp-for="IdTipoEquipo" class="form-control" asp-items="@(new SelectList(teamTypes, "IdTipoEquipo", "DescripcionTipoEquipo"))">
+                    <option value="">Seleccione...</option>
+                </select>
+                <span asp-validation-for="IdTipoEquipo" class="text-danger"></span>
+            </div>
+            <div class="form-group mt-2">
+                <label>Activo Producción</label>
+                <select asp-for="IdActivoProduccion" class="form-control" asp-items="@(new SelectList(activos, "IdActivoProduccion", "DescripcionActivo"))">
+                    <option value="">Seleccione...</option>
+                </select>
+                <span asp-validation-for="IdActivoProduccion" class="text-danger"></span>
+            </div>
+            <div class="row mt-3">
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+                <div class="col-auto">
+                    <a asp-action="Team" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

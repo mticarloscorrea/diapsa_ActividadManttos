@@ -1,0 +1,335 @@
+﻿@model GestionIntegralPBMI.WebApp.Controllers.ActividadesMatrizVm
+
+
+@{
+    ViewData["Title"] = "Actividades de Mantenimiento";
+    var breadcrumb = new List<(string Text, string? Url)>{
+        ("Inicio", "/"),
+        ("Actividades de Mantenimiento", null)
+    };
+}
+
+@await Html.PartialAsync("~/Views/Shared/_HeaderMosaic.cshtml", ("Actividades de Mantenimiento", breadcrumb))
+
+
+
+<div class="container-fluid">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h4 class="mb-0">Matriz de Actividades</h4>
+    <button id="btn-agregar" class="btn btn-primary btn-sm">
+      <i class="mdi mdi-plus"></i> Agregar actividad
+    </button>
+  </div>
+
+  <!-- Tabs dinámicos de Categorías -->
+  <ul class="nav nav-tabs mb-3" id="tabs-categorias" role="tablist">
+        @for (int i = 0; i < Model.Categorias.Count; i++)
+        {
+            var c = Model.Categorias[i];
+          <li class="nav-item" role="presentation">
+            <button class="nav-link @(i==0 ? "active" : "")"
+                    data-bs-toggle="tab"
+                    type="button"
+                    role="tab"
+                    data-categoria-id="@c.Id"
+                    data-categoria-nombre="@c.Nombre">
+                    @c.Nombre
+            </button>
+          </li>
+        }
+  </ul>
+
+  <!-- Tabla de la matriz -->
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <table id="tabla-actividades" class="table table-striped table-sm w-100"></table>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: AGREGAR ACTIVIDAD -->
+<div class="modal fade" id="modal-agregar" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Agregar actividad</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-agregar">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Categoría</label>
+                            <div id="ag-categoria" class="fw-bold">Dinámico</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="ag-clase" class="form-label">Clase</label>
+                            <select id="ag-clase" class="form-select">
+                                <option value="">-- Seleccione --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- NUEVO: Tipo de mantenimiento y Unidad -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="ag-tipoManto" class="form-label">Tipo de mantenimiento</label>
+                            <select id="ag-tipoManto" class="form-select">
+                                <option value="">-- Seleccione --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="ag-unidad" class="form-label">Unidad de medida</label>
+                            <select id="ag-unidad" class="form-select">
+                                <option value="">-- Seleccione --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="ag-desc" class="form-label">Descripción</label>
+                        <input type="text" id="ag-desc" class="form-control" />
+                    </div>
+
+                    <!-- 2 columnas -->
+                    <div class="row g-3">
+                        <!-- Frecuencias -->
+                        <div class="col-md-6">
+                            <div class="card border-0 shadow-sm h-100">
+                                <div class="card-body pb-2">
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+                                        <h6 class="mb-0">Frecuencias</h6>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-sm btn-outline-secondary" type="button" data-bulk="frec-all">Seleccionar todo</button>
+                                            <button class="btn btn-sm btn-outline-secondary" type="button" data-bulk="frec-none">Limpiar</button>
+                                        </div>
+                                    </div>
+                                    <div id="ag-chk-frecuencias" class="chips-grid"><!-- JS rellena --></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tipos de Activo -->
+                        <div class="col-md-6">
+                            <div class="card border-0 shadow-sm h-100">
+                                <div class="card-body pb-2">
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+                                        <h6 class="mb-0">Aplicación por Tipo de Activo</h6>
+                                        <div class="d-flex gap-2">
+                                            <div class="input-group input-group-sm" style="width: 220px;">
+                                                <span class="input-group-text">Buscar</span>
+                                                <input type="text" class="form-control" id="ag-ta-search" placeholder="Filtrar..." />
+                                            </div>
+                                            <button class="btn btn-sm btn-outline-secondary" type="button" data-bulk="ta-all">Seleccionar todo</button>
+                                            <button class="btn btn-sm btn-outline-secondary" type="button" data-bulk="ta-none">Limpiar</button>
+                                        </div>
+                                    </div>
+                                    <div id="ag-chk-tiposactivos" class="chips-grid"><!-- JS rellena --></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="btn-guardar-agregar">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: EDITAR ACTIVIDAD -->
+<div class="modal fade" id="modal-editar" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Editar actividad</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-editar">
+                    <input type="hidden" id="ed-id" />
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Categoría</label>
+                            <div id="ed-categoria" class="fw-bold"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="ed-clase" class="form-label">Clase</label>
+                            <select id="ed-clase" class="form-select">
+                                <option value="">-- Seleccione --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- NUEVO: Tipo de mantenimiento y Unidad -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="ed-tipoManto" class="form-label">Tipo de mantenimiento</label>
+                            <select id="ed-tipoManto" class="form-select">
+                                <option value="">-- Seleccione --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="ed-unidad" class="form-label">Unidad de medida</label>
+                            <select id="ed-unidad" class="form-select">
+                                <option value="">-- Seleccione --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="ed-desc" class="form-label">Descripción</label>
+                        <input type="text" id="ed-desc" class="form-control" />
+                    </div>
+
+                    <!-- 2 columnas -->
+                    <div class="row g-3">
+                        <!-- Frecuencias -->
+                        <div class="col-md-6">
+                            <div class="card border-0 shadow-sm h-100">
+                                <div class="card-body pb-2">
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+                                        <h6 class="mb-0">Frecuencias</h6>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-sm btn-outline-secondary" type="button" data-bulk="frec-all">Seleccionar todo</button>
+                                            <button class="btn btn-sm btn-outline-secondary" type="button" data-bulk="frec-none">Limpiar</button>
+                                        </div>
+                                    </div>
+                                    <div id="ed-chk-frecuencias" class="chips-grid"><!-- JS rellena --></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tipos de Activo -->
+                        <div class="col-md-6">
+                            <div class="card border-0 shadow-sm h-100">
+                                <div class="card-body pb-2">
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+                                        <h6 class="mb-0">Aplicación por Tipo de Activo</h6>
+                                        <div class="d-flex gap-2">
+                                            <div class="input-group input-group-sm" style="width: 220px;">
+                                                <span class="input-group-text">Buscar</span>
+                                                <input type="text" class="form-control" id="ed-ta-search" placeholder="Filtrar..." />
+                                            </div>
+                                            <button class="btn btn-sm btn-outline-secondary" type="button" data-bulk="ta-all">Seleccionar todo</button>
+                                            <button class="btn btn-sm btn-outline-secondary" type="button" data-bulk="ta-none">Limpiar</button>
+                                        </div>
+                                    </div>
+                                    <div id="ed-chk-tiposactivos" class="chips-grid"><!-- JS rellena --></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="btn-guardar-editar">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+
+      <style>
+        #tabla-actividades th, #tabla-actividades td { white-space: nowrap; vertical-align: middle; }
+        .text-center { text-align: center; }
+
+
+            /* ---- Modal layout ---- */
+            .modal-dialog.modal-xl .modal-content {
+                border-radius: 16px;
+            }
+
+            .modal-body {
+                max-height: calc(100vh - 220px);
+                overflow-y: auto;
+            }
+
+            .modal-grid .form-control, .modal-grid .form-select {
+                border-radius: 10px;
+            }
+
+            /* ---- Chips Grid ---- */
+            .chips-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: .5rem .75rem;
+            }
+
+            .chip-check {
+                display: inline-flex;
+                align-items: center;
+                gap: .5rem;
+                padding: .45rem .6rem;
+                border: 1px solid #e6e9ef;
+                border-radius: 999px;
+                background: #fff;
+                box-shadow: 0 1px 0 rgba(16,24,40,.04);
+                cursor: pointer;
+                user-select: none;
+            }
+
+                .chip-check input[type=checkbox] {
+                    margin: 0;
+                }
+
+                .chip-check:hover {
+                    border-color: #cbd5e1;
+                }
+
+            .chip-checked {
+                background: #eef4ff;
+                border-color: #bed0fb;
+            }
+
+            /* ---- Small tweaks ---- */
+            .card {
+                border-radius: 14px;
+            }
+
+                .card h6 {
+                    font-weight: 600;
+                }
+
+            .input-group-text {
+                background: #f8fafc;
+            }
+
+      </style>
+}
+@section Scripts {
+        <script>
+            // UX helpers para los modales (buscar/seleccionar todo/limpiar)
+            (function(){
+              // Buscar Tipos de Activo
+              $(document).on('input', '#ag-ta-search', function(){
+                var q = $(this).val().toLowerCase();
+                $('#ag-chk-tiposactivos .form-check').each(function(){
+                  var txt = $(this).text().toLowerCase();
+                  $(this).toggle(txt.indexOf(q) >= 0);
+                });
+              });
+              $(document).on('input', '#ed-ta-search', function(){
+                var q = $(this).val().toLowerCase();
+                $('#ed-chk-tiposactivos .form-check').each(function(){
+                  var txt = $(this).text().toLowerCase();
+                  $(this).toggle(txt.indexOf(q) >= 0);
+                });
+              });
+
+              // Bulk actions Frecuencias
+              $(document).on('click', '[data-bulk="frec-all"]',  function(){ $('#ag-chk-frecuencias input[type=checkbox]').prop('checked', true).trigger('change'); });
+              $(document).on('click', '[data-bulk="frec-none"]', function(){ $('#ag-chk-frecuencias input[type=checkbox]').prop('checked', false).trigger('change'); });
+              $(document).on('click', '[data-bulk="frec-all-ed"]',  function(){ $('#ed-chk-frecuencias input[type=checkbox]').prop('checked', true).trigger('change'); });
+              $(document).on('click', '[data-bulk="frec-none-ed"]', function(){ $('#ed-chk-frecuencias input[type=checkbox]').prop('checked', false).trigger('change'); });
+
+              // Bulk actions Tipos de Activo
+              $(document).on('click', '[data-bulk="ta-all"]',  function(){ $('#ag-chk-tiposactivos input[type=checkbox]:visible').prop('checked', true).trigger('change'); });
+              $(document).on('click', '[data-bulk="ta-none"]', function(){ $('#ag-chk-tiposactivos input[type=checkbox]').prop('checked', false).trigger('change'); });
+              $(document).on('click', '[data-bulk="ta-all-ed"]',  function(){ $('#ed-chk-tiposactivos input[type=checkbox]:visible').prop('checked', true).trigger('change'); });
+              $(document).on('click', '[data-bulk="ta-none-ed"]', function(){ $('#ed-chk-tiposactivos input[type=checkbox]').prop('checked', false).trigger('change'); });
+            })();
+        </script>
+            <script src="~/app/mantenimiento/actividades.index.js?v=@DateTime.Now.Ticks" asp-append-version="true"></script>
+}

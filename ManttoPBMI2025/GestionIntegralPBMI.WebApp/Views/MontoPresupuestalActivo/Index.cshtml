@@ -1,0 +1,89 @@
+﻿@{
+    ViewData["Title"] = "Montos Presupuestales por Activo";
+}
+
+<h4>@ViewData["Title"]</h4>
+
+<!-- Formulario de Agregar (parte superior) -->
+<div class="card mb-3">
+    <div class="card-body">
+        <form id="form-agregar" class="row g-2">
+            <div class="col-md-4">
+                <label>Activo</label>
+                <select id="activoAgregar" class="form-control" required></select>
+            </div>
+            <div class="col-md-3">
+                <label>Año</label>
+                <select id="anioAgregar" class="form-control" required></select>
+            </div>
+            <div class="col-md-3">
+                <label>Monto</label>
+                <input type="number" id="montoAgregar" class="form-control" step="0.01" required />
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-success w-100">
+                    <i class="mdi mdi-plus"></i> Agregar
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Tabla -->
+<table id="tabla-monto-presupuestal" class="table table-bordered w-100">
+    <thead>
+        <tr>
+            <th>Activo</th>
+            <th>Año</th>
+            <th>Monto</th>
+            <th>Opciones</th>
+        </tr>
+    </thead>
+</table>
+
+<!-- Modal Editar -->
+<div class="modal fade" id="modal-editar" tabindex="-1">
+    <div class="modal-dialog">
+        <form id="form-editar" class="modal-content">
+            <input type="hidden" name="IdMontoPresupuestal" />
+            <div class="modal-header">
+                <h5 class="modal-title">Editar Monto Presupuestal</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body row g-2">
+                <div class="col-12">
+                    <label>Activo</label>
+                    <select name="IdActivoProduccion" class="form-control" required></select>
+                </div>
+                <div class="col-6">
+                    <label>Año</label>
+                    <select name="Anio" class="form-control" required></select>
+                </div>
+                <div class="col-6">
+                    <label>Monto</label>
+                    <input type="number" name="MontoPresupuestal" class="form-control" step="0.01" required />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" type="submit">Actualizar</button>
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const urls = {
+            consultar: '@Url.Action("Consultar", "MontoPresupuestalActivo")',
+            consultarPorId: '@Url.Action("ConsultarPorId", "MontoPresupuestalActivo")',
+            agregar: '@Url.Action("Agregar", "MontoPresupuestalActivo")',
+
+            actualizar: (id) => '@Url.Action("Actualizar", "MontoPresupuestalActivo", new { id = "__ID__" })'.replace('__ID__', id),
+            eliminar: (id) => '@Url.Action("Eliminar", "MontoPresupuestalActivo", new { id = "__ID__" })'.replace('__ID__', id),
+
+            activos: '@Url.Action("ObtenerActivos", "Filtros")'
+        };
+    </script>
+    <script src="~/app/montopresupuestal/index.js"></script>
+}

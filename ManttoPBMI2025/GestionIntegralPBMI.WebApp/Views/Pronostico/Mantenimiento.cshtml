@@ -1,0 +1,262 @@
+@{
+    ViewData["Title"] = "Mantenimiento de Actividades de Mantenimiento";
+    var breadcrumb = new List<(string Text, string? Url)>{
+        ("Inicio", "/"),
+        ("Mantenimiento de Actividades de Mantenimiento", null)
+    };
+}
+
+@await Html.PartialAsync("~/Views/Shared/_HeaderMosaic.cshtml", ("Mantenimiento de Actividades de Mantenimiento", breadcrumb))
+
+<ul class="nav nav-tabs mb-3" id="tabsPronostico" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="tab-captura-tab" data-bs-toggle="tab" data-bs-target="#tab-captura" type="button" role="tab" aria-controls="tab-captura" aria-selected="true">Captura</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tab-pronostico-tab" data-bs-toggle="tab" data-bs-target="#tab-pronostico" type="button" role="tab" aria-controls="tab-pronostico" aria-selected="false">Pronóstico</button>
+    </li>
+</ul>
+<div class="tab-content" id="tabsPronosticoContent">
+    <div class="tab-pane fade show active" id="tab-captura" role="tabpanel" aria-labelledby="tab-captura-tab">
+        <div class="card">
+            <div class="card-body">
+                <div class="row mb-3 align-items-end">
+                    <div class="col-md-6 d-flex align-items-end gap-2">
+                        <div style="min-width: 180px;">
+                            <label for="filtro-anio" class="form-label mb-1">Año de captura</label>
+                            <select id="filtro-anio" class="form-select"></select>
+                        </div>
+                        <div class="col-md-2 text-start" style="min-width: 120px;">
+                            <label for="input-anios" class="form-label mb-1">Años de cálculo</label>
+                            <small class="form-text text-muted">(1-20)</small>
+                            <div class="input-group input-group-sm">
+                                <button class="btn btn-outline-secondary" type="button" id="btnAniosMenos" tabindex="-1">-</button>
+                                <input type="number" id="input-anios" class="form-control text-center" min="1" max="20" value="1" step="1" style="max-width:60px;" title="Años de cálculo" />
+                                <button class="btn btn-outline-secondary" type="button" id="btnAniosMas" tabindex="-1">+</button>
+                            </div>
+                            
+                        </div>
+                        <div class="col-md-2 text-end">
+                            <button class="btn btn-success ms-2" id="btnCalcularPronostico" disabled>Calcular pronóstico</button>
+                        </div>
+                        <div class="col-md-2 text-end">
+                            <button class="btn btn-danger ms-2" id="btnEliminarCalculo" disabled>Eliminar cálculo</button>                           
+                        </div>
+                        <div class="col-md-2 text-end">
+                           <button class="btn btn-warning ms-2" id="btnBloquearCalculo" disabled>Bloquear cálculo</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <button class="btn btn-primary" id="btnAgregar">
+                            <i class="ri-add-line align-middle"></i> Agregar
+                        </button>
+                    </div>
+                </div>
+                <table class="table table-bordered table-sm align-middle" id="tabla-actividades-detalles">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Subdirección</th>
+                            <th>Activo</th>
+                            <th>Instalación</th>
+                            <th>Tipo de Calculo</th>
+                             <th>Tipo Equipo</th>
+                            <th>Equipo</th>                          
+                            <th>Tipo Mantenimiento</th>
+                            <th>Programa</th>
+                            <th>Actividad Principal</th>
+                            <th>Subactividad</th>
+                            <th>Frecuencia</th>
+                            <th>Fecha Inicio</th>
+                            <th>Costo</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Filas dinámicas -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="tab-pane fade" id="tab-pronostico" role="tabpanel" aria-labelledby="tab-pronostico-tab">
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title">Filtros</h4>
+                        <form class="custom-validation" action="#">
+                            <div class="row">
+                        
+                                <div class="col-md-2">
+
+                                    <div class="mb-3">
+                                        <label>
+
+                                            Año
+                                     
+                                        </label>
+                                        <select id="filtro-anio-Report" class="form-select"></select>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="col-md-2">
+                                    <div class="mb-1">
+
+                                        <button class="btn btn-primary waves-effect waves-light" id="btnContrato">
+                                            Buscar <i class="ri-search-2-line align-middle mx-2"></i>
+                                        </button>
+                                    </div>
+                                  @*   <div class="mb-1">
+                                        <button class="btn btn-outline-success" id="btnExportarExcel">
+                                            <i class="ri-file-excel-2-line"></i> Exportar a Excel
+                                        </button>
+                                    </div> *@
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+
+                        <div class="row mt-3">
+                            <div class="col d-flex  gap-2">
+                                <button id="btnExportPDF" class="btn btn-dark custom-btn">
+                                    <i class="fas fa-file-pdf"></i> Exportar a PDF
+                                </button>
+                                <button id="btnExportExcel" class="btn btn-dark custom-btn">
+                                    <i class="fas fa-file-excel"></i> Exportar a Excel
+                                </button>
+                            </div>
+                        </div>
+                        <div id="pdfViewer">
+                            <iframe id="pdfViewerFrame" width="100%" height="700px" style="border: none;"></iframe>
+
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- end col -->
+        </div> <!-- end row -->
+
+
+         </div>
+</div>
+
+<!-- MODAL AGREGAR/EDITAR -->
+<div class="modal fade" id="modal-actividad" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <form id="form-actividad" class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalActividadLabel">Agregar/Editar Actividad de Mantenimiento</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-4 mb-2">
+                        <label for="IdSubdireccion" class="form-label">Subdirección</label>
+                        <select name="IdSubdireccion" class="form-select" required></select>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <label for="IdActivoProduccion" class="form-label">Activo</label>
+                        <select name="IdActivoProduccion" class="form-select" required></select>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <label for="IdInstalacion" class="form-label">Instalación</label>
+                        <select name="IdInstalacion" class="form-select" required></select>
+                    </div>
+                     <div class="col-md-4 mb-2">
+                        <label for="IdTipoEquipo" class="form-label">Tipo Equipo</label>
+                        <select name="IdTipoEquipo" class="form-select"></select>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <label for="IdEquipo" class="form-label">Equipo</label>
+                        <select name="IdEquipo" class="form-select"></select>
+                    </div>                  
+                    <div class="col-md-4 mb-2">
+                        <label for="IdTipoMantenimiento" class="form-label">Tipo Mantenimiento</label>
+                        <select name="IdTipoMantenimiento" class="form-select"></select>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <label for="IdPrograma" class="form-label">Programa</label>
+                        <select name="IdPrograma" class="form-select"></select>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <label for="IdActividadPrincipal" class="form-label">Actividad Principal</label>
+                        <select name="IdActividadPrincipal" class="form-select" required></select>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <label for="IdSubactividad" class="form-label">Subactividad</label>
+                        <select name="IdSubactividad" class="form-select" required></select>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <label for="IdFrecuencia" class="form-label">Frecuencia</label>
+                        <select name="IdFrecuencia" class="form-select" required></select>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <label for="ANIO" class="form-label">Año</label>
+                        <input name="ANIO" type="text" class="form-control" required />
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <label for="FECHA_INICIO" class="form-label">Fecha Inicio</label>
+                        <input name="FECHA_INICIO" type="date" class="form-control" required />
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <label for="idTipoCalculo" class="form-label">Tipo de Cálculo</label>
+                        <select name="idTipoCalculo" class="form-select" required></select>
+                    </div>
+                    <div class="col-md-4 mb-2 d-none" id="divContrato">
+                        <label for="IdContrato" class="form-label">Contrato</label>
+                        <select name="IdContrato" class="form-select"></select>
+                    </div>
+                    <div class="col-md-4 mb-2 mantenimiento-only">
+                        <label for="IdTipoMantenimiento" class="form-label">Tipo Mantenimiento</label>
+                        <select name="IdTipoMantenimiento" class="form-select"></select>
+                    </div>
+                    <div class="col-md-4 mb-2 mantenimiento-only">
+                        <label for="PRECIO_UNIT_ADM" class="form-label">Precio Unitario Adm.</label>
+                        <input name="PRECIO_UNIT_ADM" type="number" class="form-control" min="0" step="0.01" inputmode="decimal" pattern="^\\d+(\\.\\d{1,2})?$" />
+                    </div>
+                    <div class="col-md-4 mb-2 mantenimiento-only">
+                        <label for="PRECIO_UNIT_TER" class="form-label">Precio Unitario Ter.</label>
+                        <input name="PRECIO_UNIT_TER" type="number" class="form-control" min="0" step="0.01" inputmode="decimal" pattern="^\\d+(\\.\\d{1,2})?$" />
+                    </div>
+                    <div class="col-md-4 mb-2 contrato-only d-none" id="divPrecioContrato">
+                        <label for="PRECIO_CONTRATO" class="form-label">Precio Contrato</label>
+                        <input name="PRECIO_CONTRATO" type="number" class="form-control" min="0" step="0.01" inputmode="decimal" pattern="^\\d+(\\.\\d{1,2})?$" />
+                    </div>
+                </div>
+               
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <button class="btn btn-primary" type="submit">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/app/pronostico/mantenimiento.js" asp-append-version="true"></script>
+    <script src="~/app/reporte/renderpdf.js" asp-append-version="true"></script>
+    <script src="~/app/reporte/reportemantto.js" asp-append-version="true"></script>
+}
+
+<!-- Toast para errores -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+    <div id="toastError" class="toast align-items-center text-bg-danger border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                <span id="toastErrorMsg"></span>
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>

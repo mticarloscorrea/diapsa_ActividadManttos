@@ -1,0 +1,98 @@
+﻿@{
+    ViewData["Title"] = "Catálogo de Actividades GAE";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@* Header con breadcrumb reutilizable para catálogos *@
+<div class="header-mosaic bg-white rounded shadow-sm mb-4 p-0">
+    <nav aria-label="breadcrumb" class="px-4 pt-3">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="/">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="/Home/CatalogsMenu">Catálogos</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]</li>
+        </ol>
+    </nav>
+    <div class="px-4 pb-4 pt-2">
+        <h2 class="fw-bold mb-1">@ViewData["Title"]</h2>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <hr />
+
+        <div class="row justify-content-end">
+            <div class="col-md-2">
+                <button class="btn btn-primary mb-2 w-100" data-bs-toggle="modal" data-bs-target="#modal-agregar">
+                    <i class="ri-add-line align-middle"></i> Agregar
+                </button>
+            </div>
+        </div>
+   
+        <table id="tabla-actividad-gae" class="table table-striped w-100">
+            <thead>
+                <tr>
+                    <th>Clave</th>
+                    <th>Descripción</th>
+                    <th>Usuario</th>
+                    <th>Fecha</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+</div>
+
+<!-- Modales -->
+<div id="modal-agregar" class="modal fade" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Agregar Actividad GAE</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="form-agregar">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Descripción</label>
+                        <input type="text" class="form-control" name="DescripcionActividadGAE" required maxlength="150">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="modal-editar" class="modal fade" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Editar Actividad GAE</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="form-editar">
+                <input type="hidden" name="IdActividadGAE" />
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Descripción</label>
+                        <input type="text" class="form-control" name="DescripcionActividadGAE" required maxlength="150">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Actualizar</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+  
+
+    <script src="~/app/catalogos/actividadgae/index.js" asp-append-version="true"></script>
+}

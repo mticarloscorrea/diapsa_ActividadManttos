@@ -1,0 +1,60 @@
+﻿
+@{
+    ViewData["Title"] = "Administración de catálogos de actividades";
+    var breadcrumb = new List<(string Text, string? Url)>{
+        ("Inicio", "/"),
+        ("Administración de catálogos de actividades", null)
+    };
+}
+
+@await Html.PartialAsync("~/Views/Shared/_HeaderMosaic.cshtml", ("Administración de catálogos de actividades", breadcrumb))
+
+<div class="card">
+    <div class="card-body">
+
+<ul class="nav nav-tabs" id="catalogTabs" role="tablist">
+    <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tab-categorias">Categorías</a></li>
+    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-clases">Clases de Actividad</a></li>
+    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-unidades">Unidades</a></li>
+    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-tipoactivo">Clasificación Servicio</a></li>
+    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-tipoequipo">Tipos Equipo</a></li>
+    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-mantto">Tipos Mantenimiento</a></li>
+    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-frecuencia">Frecuencias</a></li>
+</ul>
+
+
+<div class="tab-content mt-3">
+    <div class="tab-pane fade show active" id="tab-categorias">
+        @await Html.PartialAsync("~/Views/CatCategoria/Index.cshtml")
+    </div>
+    <div class="tab-pane fade" id="tab-clases">
+        @await Html.PartialAsync("~/Views/CatClaseActividad/Index.cshtml")
+    </div>
+    <div class="tab-pane fade" id="tab-unidades">
+        @await Html.PartialAsync("~/Views/CatUnidadActividad/Index.cshtml")
+    </div>
+    <div class="tab-pane fade" id="tab-tipoactivo">
+        @await Html.PartialAsync("~/Views/CatTipoActivoMantenimiento/Index.cshtml")
+    </div>
+    <div class="tab-pane fade" id="tab-tipoequipo">
+        @await Html.PartialAsync("~/Views/CatTipoEquipo/Index.cshtml")
+    </div>
+    <div class="tab-pane fade" id="tab-mantto">
+        @await Html.PartialAsync("~/Views/CatTipoMantenimiento/Index.cshtml")
+    </div>
+    <div class="tab-pane fade" id="tab-frecuencia">
+        @await Html.PartialAsync("~/Views/CatFrecuencias/Index.cshtml")
+    </div>
+</div>
+    </div>
+</div>
+@section Scripts {
+
+<script src="~/app/catalogos/categorias.index.js" asp-append-version="true"></script>
+<script src="~/app/catalogos/clases-actividad.index.js" asp-append-version="true"></script>
+<script src="~/app/catalogos/unidades-actividad.index.js" asp-append-version="true"></script>
+    <script src="~/app/catalogos/tipoactivo.index.js" asp-append-version="true"></script>
+<script src="~/app/catalogos/tipos-equipo.index.js" asp-append-version="true"></script>
+<script src="~/app/catalogos/tipos-mantenimiento.index.js" asp-append-version="true"></script>
+<script src="~/app/catalogos/frecuencias.index.js" asp-append-version="true"></script>
+}

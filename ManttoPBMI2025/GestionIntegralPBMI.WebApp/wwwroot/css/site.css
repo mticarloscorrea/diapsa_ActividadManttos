@@ -1,0 +1,131 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+.logo {
+    width: 114px;
+    height: 62px;
+}
+
+img {
+    vertical-align: middle;
+    border-style: none;
+}
+
+/* Region: Sidebar styles */
+.sidebar {
+    width: 250px;
+    transition: width 0.3s;
+}
+
+    .sidebar.collapsed {
+        width: 80px;
+    }
+
+    .sidebar .nav-link {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .sidebar.collapsed .nav-link {
+        text-align: center;
+    }
+
+        .sidebar.collapsed .nav-link span {
+            display: none;
+        }
+
+        /* Adjust icon alignment when the sidebar is collapsed */
+        .sidebar.collapsed .nav-link i {
+            display: block;
+            margin: 0 auto;
+            font-size: 1.5rem;
+        }
+
+/* Region: Main content styles */
+.main-content {
+    transition: margin-left 0.3s;
+}
+
+    .main-content.collapsed {
+        margin-left: 80px;
+    }
+
+
+/* Region: Future CSS additions */
+/* Add future styles here */
+
+
+.bg-overlay {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    top: 0;
+    opacity: .7;
+    background-color: #000;
+}
+.shadow-lg {
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, .175) !important;
+}
+.auth-bg-cover {
+    background: linear-gradient(-45deg, var(--vz-primary) 50%, var(--vz-success));
+}
+
+/* Sticky footer styles */
+footer {
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Fondo blanco extendido para el card de la pestaña Pronóstico */
+.pronostico-card-bg {
+    background: #fff;
+    overflow-x: auto;
+    /* Elimina bordes redondeados y padding para que el fondo blanco sea uniforme */
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+.pronostico-card-bg .card-body {
+    background: transparent;
+    padding: 0.5rem 0.5rem 0 0.5rem;
+}
+
+.table-responsive {
+    background: transparent;
+    margin-bottom: 0;
+}
+
+#tabla-pronostico {
+    margin-bottom: 0;
+    background: #fff;
+}
+
+/* Elimina el espacio inferior del card para que no se corte el fondo */
+.pronostico-card-bg .card-body:last-child {
+    margin-bottom: 0;
+}

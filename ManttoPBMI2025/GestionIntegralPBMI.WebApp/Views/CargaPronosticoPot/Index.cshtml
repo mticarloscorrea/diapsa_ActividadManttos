@@ -1,0 +1,214 @@
+@{
+    ViewData["Title"] = "Carga de Actividades";
+    var breadcrumb = new List<(string Text, string? Url)>{
+        ("Inicio", "/"),
+        ("Carga de Actividades", null)
+    };
+}
+
+@await Html.PartialAsync("~/Views/Shared/_HeaderMosaic.cshtml", ("Carga de Actividades", breadcrumb))
+
+<div class="card">
+    <div class="card-body">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+            <div class="mb-2 mb-md-0">
+            </div>
+            <div class="fw-bold fs-4">POT-II 2025</div>
+        </div>
+
+
+        <form id="form-carga-pronostico-pot" class="mx-auto">
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <label for="filtroSubdireccion" class="form-label">Región</label>
+                    <select id="filtroSubdireccion" name="Region" class="form-select" required>
+                        <option value="">Seleccione...</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="filtroActivo" class="form-label">Activo</label>
+                    <select id="filtroActivo" name="Activo" class="form-select" required>
+                        <option value="">Seleccione...</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="filtroInstalacionDucto" class="form-label">Instalacion / Ductos</label>
+                    <select id="filtroInstalacionDucto" name="InstalacionDucto" class="form-select" required>
+                        <option value="">Seleccione...</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label id="filtroInstalacionLabel" for="filtroInstalacion" class="form-label">Ubicación Técnica</label>
+                    <select id="filtroInstalacion" name="Instalacion" class="form-select" required>
+                        <option value="">Seleccione...</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="filtroTiposEquipos" class="form-label">Tipos Equipo</label>
+                    <select id="filtroTiposEquipos" name="TipoEquipo" class="form-select" required>
+                        <option value="">Seleccione...</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label for="filtroAnio" class="form-label">Año</label>
+                    <select id="filtroAnio" name="Year" class="form-select" required>
+                        <option value="">Seleccione...</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label for="filtroPot" class="form-label">Pot</label>
+                    <select id="filtroPot" name="Pot" class="form-select" required>
+                        <option value="">Seleccione...</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row mb-3 g-2">
+                <div class="col-sm-6 col-md-6 col-lg-6" style="display: none;">
+                    <label class="form-label">Tipo de Plantilla</label>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="chkSipom" name="chkSipom">
+                        <label class="form-check-label" for="chkSipom">Plantilla SIPOM</label>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-6 col-lg-6">
+                    <label class="form-label">Tipo de Programa</label>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="tipoPrograma" id="programa" value="1" checked>
+                        <label class="form-check-label" for="programa">Programa</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="tipoPrograma" id="real" value="2">
+                        <label class="form-check-label" for="real">Real</label>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-3 g-2" style="display:none">
+                <div class="col-12">
+                    <label class="form-label">Permisos</label>
+                    <div class="d-flex flex-wrap gap-2">
+                        @foreach (var mes in new[] { "Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic" })
+                        {
+                            <div class="form-check form-check-inline mb-1">
+                                <input class="form-check-input" type="checkbox" name="permisos" id="perm_@mes" value="@mes" checked>
+                                <label class="form-check-label" for="perm_@mes">@mes</label>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-3 g-2">
+                <div class="col-sm-6 col-md-6 col-lg-6">
+                    <label class="form-label">Programar</label>
+                    <div class="d-flex flex-wrap gap-3 align-items-center">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="programar" id="soloAnioBase" value="SoloAnioBase">
+                            <label class="form-check-label" for="soloAnioBase">Sólo Año Base</label>
+                        </div>
+                        <div class="form-check d-flex align-items-center">
+                            <input class="form-check-input" type="radio" name="programar" id="anioBaseMulti" value="AnioBaseMulti">
+                            <label class="form-check-label me-2" for="anioBaseMulti">Año Base y Multianualidad</label>
+                            <input type="number" class="form-control form-control-sm ms-2" id="numAniosMulti" name="numAniosMulti" min="1" max="15" value="1" style="width:80px;" />
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="programar" id="noProgramar" value="NoProgramar" checked>
+                            <label class="form-check-label" for="noProgramar">No Programar</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-6 col-lg-6" style="display: none;">
+                    <label class="form-label">Programa Financiero</label>
+                    <div class="d-flex flex-wrap gap-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="programaFinanciero" id="catalogoPrecios" value="1">
+                            <label class="form-check-label" for="catalogoPrecios">Catálogo de Precios</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="programaFinanciero" id="precioEspecificado" value="2">
+                            <label class="form-check-label" for="precioEspecificado">Precio Especificado</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="programaFinanciero" id="noCalcular" value="3" checked>
+                            <label class="form-check-label" for="noCalcular">No Calcular</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-3 g-2">
+                <div class="col-12">
+                    <label class="form-label">Archivo</label>
+                    <div class="input-group">
+                        <input type="file" class="form-control" id="archivo" name="archivo" accept=".xlsx,.xls,.csv">
+                        <button type="button" class="btn btn-success" id="btnCargarArchivo">Cargar Archivo</button>
+                        <button type="button" class="btn btn-outline-info" id="btnDescargarFormato">Descargar Plantilla</button>
+                        <button type="button" class="btn btn-secondary" id="btnCalcularPBMI">Calcular PBMI</button>
+
+                    </div>
+                    <small class="form-text text-muted">Plantilla de Carga de Información Físico-Financiero.</small>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-hover table-striped w-100" id="tabla-pbmi">
+        <thead class="table-light">
+            <tr>
+                <th>Id</th>
+                <th>Descripción Activo</th>
+                <th>Instalación UT</th>
+                <th>Descripción Instalación</th>
+                <th>Grupo Instalación</th>
+                <th>Año Ejecución</th>
+                <th>POT</th>
+                <th>Número Equipo SAP</th>
+                <th>Descripción Equipo</th>
+                <th>Tag Equipo</th>
+                <th>Condición Operariva</th>
+                <th>Número SAP Inferior</th>
+                <th>Descripción Equipo Inferior</th>
+                <th>Descripción Tipo Equipo</th>
+                <th>Descripción Tipo Mantenimiento</th>
+                <th>Descripción Especialidad</th>
+                <th>Plan SAP</th>
+                <th>Clasificación Actividad</th>
+                <th>Tipo Anomalia</th>
+                <th>Subclasificación Actividad</th>
+                <th>Actividad Principal</th>
+                <th>Sub Actividad</th>
+                <th>Descripción Ampliada</th>
+                <th>Clave Programa</th>
+                <th>Instalación K</th>
+                <th>Horas Hombre</th>
+                <th>Actividad GAE</th>
+                <th>Fecha Ultimo Mantenimiento</th>
+                <th>Frecuencia</th>
+            </tr>
+        </thead>
+    </table>
+</div>
+
+<div id="loader-overlay" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(255,255,255,0.7);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+    <div class="spinner-border text-primary" style="width:4rem;height:4rem;" role="status">
+        <span class="visually-hidden">Procesando...</span>
+    </div>
+    <div class="fw-bold mt-3 text-primary">Procesando archivo, por favor espere...</div>
+</div>
+
+<!-- Toast para errores -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+    <div id="toastError" class="toast align-items-center text-bg-danger border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                <span id="toastErrorMsg"></span>
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/app/PBMI/ActividadPBMI/index.js" asp-append-version="true"></script>
+}

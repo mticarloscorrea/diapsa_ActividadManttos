@@ -1,0 +1,190 @@
+@model IEnumerable< GestionIntegralPBMI.Infraestructure.CAT_CONTRATO>
+@{
+    ViewData["Title"] = "Catálogo de Contratos";
+}
+
+@* Header con breadcrumb reutilizable para catálogos *@
+<div class="header-mosaic bg-white rounded shadow-sm mb-4 p-0">
+    <nav aria-label="breadcrumb" class="px-4 pt-3">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="/">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="/Home/CatalogsMenu">Catálogos</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Contratos</li>
+        </ol>
+    </nav>
+    <div class="px-4 pb-4 pt-2">
+        <h2 class="fw-bold mb-1">Catálogo de Contratos</h2>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <hr />
+        <div class="row justify-content-end">
+            <div class="col-md-2">
+                <button type="button" class="btn btn-primary mb-2 w-100" onclick="AgreementsIndex.abrirModalAgregar()">
+                    <i class="ri-add-line align-middle"></i> Agregar
+                </button>
+            </div>
+        </div>
+
+        <!-- Modal Agregar/Editar Contrato -->
+        <div class="modal fade" id="modal-agreement" tabindex="-1" aria-labelledby="modalAgreementLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <form id="form-agreement">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="modalAgreementLabel">Agregar Contrato</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                        </div>
+                        <div class="modal-body">
+                            <input type="hidden" name="IdContrato" />
+                            <div class="mb-3">
+                                <label for="NumeroContrato" class="form-label">Número Contrato</label>
+                                <input type="text" class="form-control" name="NumeroContrato" required />
+                            </div>
+                            <div class="mb-3">
+                                <label for="DescripcionContrato" class="form-label">Descripción</label>
+                                <input type="text" class="form-control" name="DescripcionContrato" required />
+                            </div>
+                            <div class="mb-3">
+                                <label for="IdEspecialidad" class="form-label">Especialidad</label>
+                                <input type="text" class="form-control" name="IdEspecialidad" required />
+                            </div>
+                            <div class="mb-3">
+                                <label for="IdGerencia" class="form-label">Gerencia</label>
+                                <input type="number" class="form-control" name="IdGerencia" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="Comentarios" class="form-label">Comentarios</label>
+                                <input type="text" class="form-control" name="Comentarios" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="NumeroSAPConsulta" class="form-label">Número SAP Consulta</label>
+                                <input type="text" class="form-control" name="NumeroSAPConsulta" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="NumeroIniciativa" class="form-label">Número Iniciativa</label>
+                                <input type="text" class="form-control" name="NumeroIniciativa" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="IdCompania" class="form-label">Compañía</label>
+                                <input type="number" class="form-control" name="IdCompania" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="IdResidenciaAdministrativa" class="form-label">Residencia Administrativa</label>
+                                <input type="number" class="form-control" name="IdResidenciaAdministrativa" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="IdEstatusContrato" class="form-label">Estatus Contrato</label>
+                                <input type="number" class="form-control" name="IdEstatusContrato" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="FechaInicioContractual" class="form-label">Fecha Inicio Contractual</label>
+                                <input type="date" class="form-control" name="FechaInicioContractual" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="FechaTerminoContractual" class="form-label">Fecha Término Contractual</label>
+                                <input type="date" class="form-control" name="FechaTerminoContractual" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="FechaTerminoActual" class="form-label">Fecha Término Actual</label>
+                                <input type="date" class="form-control" name="FechaTerminoActual" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="MontoMaximoContratadoMN" class="form-label">Monto Máximo Contratado MN</label>
+                                <input type="number" step="0.01" class="form-control" name="MontoMaximoContratadoMN" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="MontoMaximoContratadoUSD" class="form-label">Monto Máximo Contratado USD</label>
+                                <input type="number" step="0.01" class="form-control" name="MontoMaximoContratadoUSD" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="MontoMinimoContratadoMN" class="form-label">Monto Mínimo Contratado MN</label>
+                                <input type="number" step="0.01" class="form-control" name="MontoMinimoContratadoMN" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="MontoMinimoContratadoUSD" class="form-label">Monto Mínimo Contratado USD</label>
+                                <input type="number" step="0.01" class="form-control" name="MontoMinimoContratadoUSD" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="MontoMaximoActualMN" class="form-label">Monto Máximo Actual MN</label>
+                                <input type="number" step="0.01" class="form-control" name="MontoMaximoActualMN" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="MontoMaximoActualUSD" class="form-label">Monto Máximo Actual USD</label>
+                                <input type="number" step="0.01" class="form-control" name="MontoMaximoActualUSD" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="MontoEjercidoMN" class="form-label">Monto Ejercido MN</label>
+                                <input type="number" step="0.01" class="form-control" name="MontoEjercidoMN" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="MontoEjercidoUSD" class="form-label">Monto Ejercido USD</label>
+                                <input type="number" step="0.01" class="form-control" name="MontoEjercidoUSD" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="PlazoDias" class="form-label">Plazo (días)</label>
+                                <input type="number" class="form-control" name="PlazoDias" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="DisponibleMN" class="form-label">Disponible MN</label>
+                                <input type="number" step="0.01" class="form-control" name="DisponibleMN" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="DisponibleUSD" class="form-label">Disponible USD</label>
+                                <input type="number" step="0.01" class="form-control" name="DisponibleUSD" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="DisponiblePorcentaje" class="form-label">Disponible (%)</label>
+                                <input type="number" step="0.01" class="form-control" name="DisponiblePorcentaje" />
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-primary">Guardar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table id="tabla-agreements" class="table table-bordered table-hover table-striped w-100">
+                <thead class="table-light">
+                    <tr>
+                        <th style="min-width: 60px;">Id</th>
+                        <th style="min-width: 140px;">Número Contrato</th>
+                        <th style="min-width: 300px;">Descripción</th>
+                        <th style="min-width: 120px;">Especialidad</th>
+                        <th style="min-width: 120px;">Gerencia</th>
+                        <th style="min-width: 120px;">Compañía</th>
+                        <th style="min-width: 120px;">Estatus</th>
+                        <th style="min-width: 120px;">Inicio</th>
+                        <th style="min-width: 120px;">Término</th>
+                        <th style="min-width: 110px;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <link href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/app/catalogos/agreements.js"></script>
+    <script>
+        $(document).ready(function () {
+            if ($.fn.DataTable.isDataTable('#tabla-agreements')) {
+                $('#tabla-agreements').DataTable().destroy();
+            }
+            $('#tabla-agreements').DataTable({
+                scrollX: true,
+                responsive: true
+            });
+        });
+    </script>
+}

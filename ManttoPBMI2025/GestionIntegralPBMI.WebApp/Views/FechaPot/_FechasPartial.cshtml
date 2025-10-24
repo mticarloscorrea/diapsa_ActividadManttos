@@ -1,0 +1,61 @@
+@model List<GestionIntegralPBMI.Infraestructure.CAT_FECHAS_POT>
+@{
+    int tipop = ViewBag.Tipo;
+    int anio = ViewBag.Anio;
+}
+<style>
+    .flatpickr-container .btn-fecha {
+        border: 1px solid #ced4da;
+        border-left: none;
+    }
+</style>
+<form class="form-fechas">
+    <input type="hidden" name="Year" value="@anio" />
+
+    @for (int i = 1; i <= 4; i++)
+    {
+        var pot = Model.FirstOrDefault(p => p.NumPots == i.ToString());
+        var tipo = ViewBag.Tipo;
+  
+        <div class="row row-fecha">
+            <div class="col-md-2">
+                <label>POT @i</label>
+           
+            </div>
+            <div class="col-md-3">
+                <label>Inicio @i</label>
+                <div class="input-group flatpickr-container">
+                    <input type="text" name="FechaInicio" class="form-control fecha-input" value="@pot?.FechaInicioPots" readonly />
+                    <button type="button" class="btn btn-outline-secondary btn-fecha" tabindex="-1">
+                        <i class="mdi mdi-calendar"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label>Fin @i</label>
+                <div class="input-group flatpickr-container">
+                    <input type="text" name="FechaFin" class="form-control fecha-input" value="@pot?.FechaFinalPots" readonly />
+                    <button type="button" class="btn btn-outline-secondary btn-fecha" tabindex="-1">
+                        <i class="mdi mdi-calendar"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label>Cierre @i</label>
+                <div class="input-group flatpickr-container">
+                    <input type="text" name="FechaCierre" class="form-control fecha-input" value="@pot?.FechaCierrePots" readonly />
+                    <button type="button" class="btn btn-outline-secondary btn-fecha" tabindex="-1">
+                        <i class="mdi mdi-calendar"></i>
+                    </button>
+                </div>
+            </div>
+            <input type="hidden" name="NumPot" value="@i" />
+            <input type="hidden" name="TipoAsignacion" value="@tipo" />
+        </div>
+    }
+    <div class="row ">
+    <div class="text-start">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+    </div>
+    </div>
+</form>

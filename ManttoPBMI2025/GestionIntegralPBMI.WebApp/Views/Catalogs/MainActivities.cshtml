@@ -1,0 +1,63 @@
+@model IEnumerable< GestionIntegralPBMI.Infraestructure.CAT_ACTIVIDADES_PRINCIPALE>
+@{
+    ViewData["Title"] = "Catálogo de Actividades Principales";
+}
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">@ViewData["Title"]</h5>
+        <hr />
+        <div class="row justify-content-end">
+            <div class="col-md-2">
+                <button type="button" class="btn btn-primary mb-2 w-100" onclick="ActividadesPrincipalesIndex.abrirModalAgregar()">
+                    <i class="ri-add-line align-middle"></i> Agregar
+                </button>
+            </div>
+        </div>
+
+        <!-- Modal Agregar/Editar Actividad Principal -->
+        <div class="modal fade" id="modal-actividad-principal" tabindex="-1" aria-labelledby="modalActividadPrincipalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <form id="form-actividad-principal">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="modalActividadPrincipalLabel">Agregar Actividad Principal</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                        </div>
+                        <div class="modal-body">
+                            <input type="hidden" name="IdActividadPrincipal" />
+                            <div class="mb-3">
+                                <label for="DescripcionActividadPrincipal" class="form-label">Actividad Principal</label>
+                                <input type="text" class="form-control" name="DescripcionActividadPrincipal" required />
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-primary">Guardar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table id="tabla-actividad-principal" class="table table-bordered table-hover table-striped w-100">
+                <thead class="table-light">
+                    <tr>
+                        <th style="min-width: 60px;">Id</th>
+                        <th style="min-width: 300px;">Actividad Principal</th>
+                        <th style="min-width: 110px;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <link href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/app/catalogos/actividades-principales.js"></script>
+}

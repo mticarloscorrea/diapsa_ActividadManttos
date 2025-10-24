@@ -1,0 +1,77 @@
+@model IEnumerable<GestionIntegralPBMI.Infraestructure.CAT_TIPOS_MANTENIMIENTO>
+@{
+
+    ViewData["Title"] = "Catálogo de Tipos de Mantenimiento";
+}
+
+@* Header con breadcrumb reutilizable para catálogos *@
+<div class="header-mosaic bg-white rounded shadow-sm mb-4 p-0">
+    <nav aria-label="breadcrumb" class="px-4 pt-3">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="/">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="/Home/CatalogsMenu">Catálogos</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]</li>
+        </ol>
+    </nav>
+    <div class="px-4 pb-4 pt-2">
+        <h2 class="fw-bold mb-1">@ViewData["Title"]</h2>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <hr />
+        <div class="row justify-content-end">
+            <div class="col-md-2">
+                <button type="button" class="btn btn-primary mb-2 w-100" onclick="MaintenanceTypeIndex.abrirModalAgregar()">
+                    <i class="ri-add-line align-middle"></i> Agregar
+                </button>
+            </div>
+        </div>
+
+        <!-- Modal Agregar/Editar Tipo de Mantenimiento -->
+        <div class="modal fade" id="modal-maintenance-type" tabindex="-1" aria-labelledby="modalMaintenanceTypeLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <form id="form-maintenance-type">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="modalMaintenanceTypeLabel">Agregar Tipo de Mantenimiento</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                        </div>
+                        <div class="modal-body">
+                            <input type="hidden" name="IdTipoMantenimiento" />
+                            <div class="mb-3">
+                                <label for="DescripcionTipoMantenimiento" class="form-label">Tipo de Mantenimiento</label>
+                                <input type="text" class="form-control" name="DescripcionTipoMantenimiento" required />
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-primary">Guardar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <table id="tabla-maintenance-type" class="table table-bordered table-hover table-striped w-100">
+                <thead class="table-light">
+                    <tr>
+                        <th style="min-width: 60px;">Id</th>
+                        <th style="min-width: 300px;">Tipo de Mantenimiento</th>
+                        <th style="min-width: 110px;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <link href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/app/catalogos/maintenance-type.js"></script>
+}

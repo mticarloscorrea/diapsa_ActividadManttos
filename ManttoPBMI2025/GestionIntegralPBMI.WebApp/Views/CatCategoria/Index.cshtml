@@ -1,0 +1,75 @@
+﻿@{
+    ViewData["Title"] = "Catálogo de Categorías";
+}
+
+
+<div class="card">
+    <div class="card-body">
+        <div class="row justify-content-end">
+            <div class="col-md-2">
+                <button class="btn btn-primary mb-2 w-100" onclick="CatCategoriaIndex.abrirModalAgregar()">
+                    <i class="ri-add-line align-middle"></i> Agregar
+                </button>
+            </div>
+        </div>
+
+        <table class="table table-bordered table-hover table-striped w-100 dataTable no-footer" id="tabla-categoria">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Opciones</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+</div>
+
+<!-- MODAL AGREGAR -->
+<div class="modal fade" id="modal-agregar" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <form id="form-agregar" class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Agregar Categoría</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-2">
+                    <label>Nombre</label>
+                    <input name="Nombre" type="text" class="form-control" required />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <button class="btn btn-primary" type="submit">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL EDITAR -->
+<div class="modal fade" id="modal-editar" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <form id="form-editar" class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Editar Categoría</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" name="Id" />
+                <div class="mb-2">
+                    <label>Nombre</label>
+                    <input name="Nombre" type="text" class="form-control" required />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <button class="btn btn-primary" type="submit">Actualizar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/app/catalogos/categorias.index.js" asp-append-version="true"></script>
+}

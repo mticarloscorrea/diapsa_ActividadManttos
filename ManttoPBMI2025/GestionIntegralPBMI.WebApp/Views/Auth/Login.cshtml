@@ -1,0 +1,143 @@
+@{
+    ViewData["Title"] = "Iniciar Sesión";
+    Layout = null;
+}
+
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+    }
+
+    body {
+        background: url('/images/FONDO.png') no-repeat center center fixed;
+        background-size: cover;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .login-container {
+        background: rgba(255, 255, 255, 0.97);
+        padding: 2.5rem;
+        border-radius: 1.25rem;
+        box-shadow: 0 6px 30px rgba(0, 0, 0, 0.25);
+        max-width: 430px;
+        width: 100%;
+    }
+
+    .logo-container {
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+        .logo-container img {
+            width: 120px;
+            height: auto;
+        }
+
+    .welcome-title {
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: #333;
+        text-align: center;
+        margin-bottom: 0.2rem;
+    }
+
+    .welcome-subtext {
+        text-align: center;
+        font-size: 0.95rem;
+        color: #666;
+        margin-bottom: 1.8rem;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 1.2rem;
+    }
+
+    .form-label {
+        font-weight: 500;
+        color: #333;
+        margin-bottom: 0.4rem;
+        font-size: 0.95rem;
+    }
+
+    .form-control {
+        border-radius: 0.5rem;
+        font-size: 0.95rem;
+        padding: 0.6rem;
+        border: 1px solid #ccc;
+    }
+
+    .btn-primary {
+        background-color: #0078D7;
+        border-color: #0078D7;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        font-size: 1rem;
+        padding: 0.6rem;
+    }
+
+        .btn-primary:hover {
+            background-color: #005ea6;
+            border-color: #005ea6;
+        }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        border-color: #6c757d;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        font-size: 1rem;
+        padding: 0.6rem;
+        color: #fff;
+        text-align: center;
+        text-decoration: none;
+        display: block;
+    }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+            border-color: #5a6268;
+        }
+</style>
+
+<div class="login-container">
+    <div class="logo-container">
+        <img src="/images/LOGO D-SISAM.PNG" alt="Logo D-SISAM" />
+    </div>
+
+    <div class="welcome-title">¡Bienvenido a D-SISAM!</div>
+    <div class="welcome-subtext">Por favor, inicia sesión para acceder al sistema</div>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <div>@error.ErrorMessage</div>
+            }
+        </div>
+    }
+
+    <form asp-action="Login" method="post">
+        <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+        <div class="form-group">
+            <label for="UserName" class="form-label">Usuario</label>
+            <input type="text" class="form-control" id="UserName" name="UserName" required />
+        </div>
+        <div class="form-group">
+            <label for="Password" class="form-label">Contraseña</label>
+            <input type="password" class="form-control" id="Password" name="Password" required />
+        </div>
+        <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary w-100 mb-2">Iniciar Sesión</button>
+            <div class="text-center mt-4">
+                <p class="mb-0">¿No tienes cuenta? <a href="/Auth/Register" class="text-primary">Registrate aquí</a></p>
+            </div>
+        </div>
+    </form>
+</div>

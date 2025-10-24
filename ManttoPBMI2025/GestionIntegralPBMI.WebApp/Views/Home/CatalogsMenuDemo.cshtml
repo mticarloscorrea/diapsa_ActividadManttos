@@ -1,0 +1,44 @@
+@{
+    ViewData["Title"] = "Menú Catálogos";
+    var menu = ViewBag.CatalogsMenu as List<(string Titulo, string Descripcion, string Action, string Controller)>;
+}
+<div class="container-fluid py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Inicio</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Menú catálogos</li>
+        </ol>
+    </nav>
+    <div class="bg-light rounded-3 p-4 mb-4">
+        <h2 class="fw-bold mb-1">Menú Catálogos</h2>
+        <div class="text-muted mb-2">¿Qué deseas hacer hoy?</div>
+    </div>
+    <h4 class="fw-semibold mb-3">Catálogos generales</h4>
+    <div class="row g-3">
+        @foreach (var item in menu)
+        {
+            <div class="col-12 col-md-6 col-lg-4">
+                <a href="@Url.Action(item.Action, item.Controller)" class="text-decoration-none">
+                    <div class="d-flex align-items-center justify-content-between bg-white border rounded shadow-sm p-3 h-100 mosaic-tile">
+                        <div>
+                            <div class="fw-bold fs-5">@item.Titulo</div>
+                            <div class="text-muted small">@item.Descripcion</div>
+                        </div>
+                        <div class="ms-3">
+                            <i class="ri-checkbox-multiple-line" style="font-size:2.5rem;color:#555;"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+</div>
+<style>
+    .mosaic-tile {
+        transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .mosaic-tile:hover {
+        box-shadow: 0 0 0 4px #e0e0e0;
+        transform: translateY(-2px) scale(1.02);
+    }
+</style>

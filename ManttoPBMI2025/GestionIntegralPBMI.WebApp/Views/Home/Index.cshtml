@@ -1,0 +1,87 @@
+﻿@{
+    ViewData["Title"] = "Bienvenido";
+    Layout = "~/Views/Shared/_Layout.cshtml"; // O puede ser null si se desea standalone
+}
+<style>
+
+    .welcome-section {
+        font-family: 'Segoe UI', sans-serif;
+        padding: 2rem;
+        background-color: #f7f9fc;
+    }
+
+    .logo-center {
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+        .logo-center img {
+            width: 160px;
+            height: auto;
+        }
+
+    .intro-text {
+        text-align: center;
+        margin-bottom: 2rem;
+        color: #333;
+    }
+
+        .intro-text h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+        }
+
+        .intro-text p {
+            font-size: 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+    .image-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+        .image-grid img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            max-height: 300px;
+            object-fit: cover;
+        }
+
+        media (max-width: 768px) {
+        .image-grid
+
+    {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    }
+  </style>
+
+
+<div class="welcome-section">
+    
+
+    <div class="intro-text">
+        <h1>Bienvenido a D-SISAM</h1>
+        <p>
+            Sistema de Integración y Seguimiento de Actividades de Mantenimiento. Este sistema sigue las disposiciones
+            establecidas en la Guía Operativa GO-NO-MA-0014-2019 de PEMEX, permitiendo identificar, registrar y supervisar
+            el mantenimiento y las actividades capitalizables en ductos, instalaciones y vías de acceso, conforme al marco institucional.
+        </p>
+    </div>
+
+    <div class="image-grid">
+        <img src="/images/FONDO.png" alt="Imagen de fondo">
+        <img src="/images/Imagen.png" alt="Industria 1">
+     
+    </div>
+</div>

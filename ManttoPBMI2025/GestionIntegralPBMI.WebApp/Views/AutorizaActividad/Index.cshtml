@@ -1,0 +1,190 @@
+﻿@{
+    ViewData["Title"] = "Autoriza Actividad";
+}
+<div class="container-fluid mt-3">
+    <h4>Autoriza Actividad</h4>
+
+    <div class="card shadow-sm">
+        <div class="card-body bg-light">
+            <div class="row">
+                <!-- Card 1: Región, Activo, Instalación -->
+                <div class="col-md-3">
+                    <div class="card h-100 border-0">
+                        <div class="card-body">
+                            <h6 class="card-title">Ubicación</h6>
+                            <div class="form-group mb-2">
+                                <label for="filtroSubdireccion">REGIÓN</label>
+                                <select id="filtroSubdireccion" class="form-control select2"></select>
+                            </div>
+                            <div class="form-group mb-2">
+                                <label for="filtroActivo">ACTIVO</label>
+                                <select id="filtroActivo" class="form-control select2"></select>
+                            </div>
+                            <div class="form-group mb-2">
+                                <label for="filtroInstalacion">INSTALACIÓN</label>
+                                <select id="filtroInstalacion" class="form-control select2"></select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Año, Fecha inicio, Fecha fin -->
+                <div class="col-md-3">
+                    <div class="card h-100 border-start">
+                        <div class="card-body">
+                            <h6 class="card-title">Periodo</h6>
+                            <div class="form-group mb-2">
+                                <label for="filtroAnio">AÑO</label>
+                                <select id="filtroAnio" class="form-control select2"></select>
+                            </div>
+                            <div class="form-group mb-2">
+                                <label for="filtroFechaInicio">FECHA INICIO</label>
+                                <input type="text" id="filtroFechaInicio" class="form-control flatpickr"
+                                    autocomplete="off" />
+                            </div>
+                            <div class="form-group mb-2">
+                                <label for="filtroFechaFin">FECHA FIN</label>
+                                <input type="text" id="filtroFechaFin" class="form-control flatpickr"
+                                    autocomplete="off" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Equipo y tipo -->
+                <div class="col-md-3">
+                    <div class="card h-100 border-start">
+                        <div class="card-body">
+                            <h6 class="card-title">Equipamiento</h6>
+                            <div class="form-group mb-2">
+                                <label for="filtroTipoEquipo">TIPO DE EQUIPO</label>
+                                <select id="filtroTipoEquipo" class="form-control select2"></select>
+                            </div>
+                            <div class="form-group mb-2">
+                                <label for="filtroEquipo">EQUIPO</label>
+                                <select id="filtroEquipo" class="form-control select2"></select>
+                            </div>
+                            <div class="form-group mb-2">
+                                <label for="filtroTipoActividad">TIPO ACTIVIDAD MANTTO</label>
+                                <select id="filtroTipoActividad" class="form-control select2"></select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Presupuesto -->
+                <div class="col-md-3">
+                    <div class="card h-100 border-start">
+                        <div class="card-body">
+                            <div class="form-group mt-4">
+                                <!-- Botón para abrir modal -->
+                                <button id="btnActividades" class="btn btn-primary w-100 mb-2"
+                                    data-bs-toggle="modal" data-bs-target="#modalActividades">Actividades</button>
+
+                                <!-- Modal -->
+                                <div class="modal fade" id="modalActividades" tabindex="-1"
+                                    aria-labelledby="modalActividadesLabel" aria-hidden="true">
+                                    <div class="modal-dialog modal-xl">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="modalActividadesLabel">Seleccionar Actividades
+                                                </h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                    aria-label="Cerrar"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <table id="tablaActividades" class="table table-bordered">
+                                                    <thead>
+                                                        <tr>
+                                                            <th><input type="checkbox" id="checkAll" /></th>
+                                                            <th>Actividad</th>
+                                                            <th>Instalación</th>
+                                                            <th>Tipo de Equipo</th>
+                                                            <th>Equipo</th>
+                                                            <th>Año</th>
+                                                            <th>Precio Admin</th>
+                                                            <th>Precio Priv</th>
+                                                            <th>Total</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody></tbody>
+                                                </table>
+
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar
+                                                </button>
+                                                <button type="button" class="btn btn-success"
+                                                    id="btnGuardarAutorizacion">Guardar</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                               @*  <button id="btnExportarExcel" class="btn btn-success w-100 mb-2">Exportar a Excel
+                                </button>
+                                <button id="btnFueraPrograma" class="btn btn-danger w-100">Fuera de Programa</button> *@
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- Card: Presupuesto Detalle -->
+            <div class="card mt-2" style="border: 2px solid green; text-align: center;">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div style="font-weight:bold;">Presupuesto Total</div>
+                            <div id="presupuestoTotal" style="font-size:1.5rem;">$0.00</div>
+                        </div>
+                        <div class="col-md-4">
+                            <div style="font-weight:bold;">Autorizado</div>
+                            <div id="presupuestoAutorizado" style="font-size:1.5rem;">$0.00</div>
+                        </div>
+                        <div class="col-md-4">
+                            <div style="font-weight:bold;">Disponible</div>
+                            <div id="presupuestoDisponible" style="font-size:1.5rem;">$0.00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4" id="contenedorPotTotales">
+                @for (int pot = 1; pot <= 4; pot++)
+                {
+                    <div class="col-md-3">
+                        <div class="card shadow-sm mb-3">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">
+                                    <i class="bi bi-lightning-charge"></i> POT @pot
+                                </h5>
+                                <h3 id="totalPot@(pot)" class="text-success">$0.00</h3>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <!-- Cards por POT -->
+           
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script>
+    <script>
+        $(function () {
+            $('.select2').select2({
+                width: '100%',
+                placeholder: 'Seleccione...',
+                allowClear: true
+            });
+            flatpickr("#filtroFechaInicio", { dateFormat: "d/m/Y", locale: "es" });
+            flatpickr("#filtroFechaFin", { dateFormat: "d/m/Y", locale: "es" });
+        });
+    </script>
+    <script src="~/app/autorizaactividad/autorizaactividadindex.js"></script>
+}

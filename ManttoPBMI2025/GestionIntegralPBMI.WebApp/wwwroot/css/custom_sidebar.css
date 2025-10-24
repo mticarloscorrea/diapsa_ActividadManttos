@@ -1,0 +1,29 @@
+.sidebar {
+    width: 250px;
+    transition: width 0.3s;
+    background-color: var(--vz-vertical-menu-bg);
+}
+
+.sidebar .nav-link {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--neutral-inverted);
+}
+
+.navbar-header {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-pack: justify;
+    -webkit-box-pack: justify;
+    justify-content: space-between;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    margin: 0 auto;
+    height: 70px;
+    background-color: var(--vz-header-bg);
+    border-bottom: 1px solid var(--vz-header-border);
+    padding: 0 var(--vz-grid-gutter-width) 0 calc(var(--vz-grid-gutter-width) * .5);
+}

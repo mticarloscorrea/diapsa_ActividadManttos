@@ -1,0 +1,1 @@
+// Archivo eliminado: CustomUser fue movido a GestionIntegralPBMI.Core.Entities
