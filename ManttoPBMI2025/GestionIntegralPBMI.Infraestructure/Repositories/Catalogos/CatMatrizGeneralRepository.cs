@@ -132,7 +132,7 @@ namespace GestionIntegralPBMI.Infraestructure.Repositories.Catalogos
         {
             return await _context.CAT_INSTALACIONEs
                 .Include(x => x.IdActivoNavigation)
-                .Where(x => x.idInstalacionEquipo == 2)
+                .Where(x => x.TipoRegistro == "INSTALACION")
                 .Select(x => new CAT_INSTALACIONE
                 {
                     IdInstalacion = x.IdInstalacion,

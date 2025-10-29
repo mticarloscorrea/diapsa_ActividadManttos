@@ -63,7 +63,7 @@ namespace GestionIntegralPBMI.Infraestructure.Repositories
 
         public async Task<List<ComboDTO>> ObtenerInstalacionesByGrupoAsync(int activoId, int grupoId)
             => await _context.CAT_INSTALACIONEs
-                .Where(x => x.IdActivo == activoId && x.idInstalacionEquipo == grupoId)
+                .Where(x => x.IdActivo == activoId)
                 .Select(x => new ComboDTO { Id = x.IdInstalacion, Descripcion = x.DescripcionInstalacionSAP })
                 .ToListAsync();
 

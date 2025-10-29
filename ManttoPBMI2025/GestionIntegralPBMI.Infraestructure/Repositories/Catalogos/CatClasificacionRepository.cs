@@ -112,7 +112,8 @@ namespace GestionIntegralPBMI.Infraestructure.Repositories.Catalogos
                     QuienAdministra = item.QuienAdministra,
                     UsuarioCreacion = usuario,
                     FechaCreacion = DateTime.Now,
-                    idInstalacionEquipo = 2
+                    TipoRegistro = "INSTALACION"
+                    // idInstalacionEquipo = 2
                 };
 
                 massAsync.Add(entidad);
@@ -197,7 +198,7 @@ namespace GestionIntegralPBMI.Infraestructure.Repositories.Catalogos
         {
             return await _context.CAT_INSTALACIONEs
                 .Include(x => x.IdActivoNavigation)
-                .Where(x => x.idInstalacionEquipo == 2)
+                .Where(x => x.TipoRegistro == "INSTALACION")
                 .Select(x => new CAT_INSTALACIONE
                 {
                     IdInstalacion = x.IdInstalacion,

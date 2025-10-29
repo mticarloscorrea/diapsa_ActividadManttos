@@ -21,5 +21,9 @@ public partial class CatTipoActivoMantenimiento
 
     public virtual ICollection<ActividadAplicacion> ActividadAplicacions { get; set; } = new List<ActividadAplicacion>();
 
+    public virtual ICollection<CAT_INSTALACIONE> CAT_INSTALACIONEs { get; set; } = new List<CAT_INSTALACIONE>();
+
     public virtual CatCategorium Categoria { get; set; } = null!;
+
+    public virtual ICollection<EQUIPO> EQUIPOs { get; set; } = new List<EQUIPO>();
 }

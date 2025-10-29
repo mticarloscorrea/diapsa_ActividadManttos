@@ -134,7 +134,7 @@ namespace GestionIntegralPBMI.Infraestructure.Services
         {
             return await _context.CAT_INSTALACIONEs
                 .Include(x => x.IdActivoNavigation)
-                .Where(x => x.idInstalacionEquipo == 1)
+                .Where(x => x.TipoRegistro == "INSTALACION")
                 .Select(x => new CAT_INSTALACIONE
                 {
                     IdInstalacion = x.IdInstalacion,

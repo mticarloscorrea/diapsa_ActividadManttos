@@ -1763,7 +1763,7 @@ namespace GestionIntegralPBMI.Infraestructure.Repositories.ActividadPBMI
                 {
                     IdInstalacion = x.IdInstalacion,
                     IdInstalacionUT = x.IdInstalacionUT,
-                    IdActivo = x.IdActivo,
+                    IdActivo = x.IdActivo.Value,
                     NombreActivo = x.IdActivoNavigation.DescripcionActivo,
                     DescripcionInstalacionSAP = x.DescripcionInstalacionSAP,
                     NombreCortoInstalacion = x.NombreCortoInstalacion,
@@ -1776,7 +1776,7 @@ namespace GestionIntegralPBMI.Infraestructure.Repositories.ActividadPBMI
                     QuienAdministra = x.QuienAdministra,
                     UsuarioCreacion = x.UsuarioCreacion,
                     FechaCreacion = x.FechaCreacion,
-                    IdGrupoInstalacion = x.idInstalacionEquipo!.Value
+                    //IdGrupoInstalacion = x.idInstalacionEquipo!.Value
                 }).ToListAsync();
         }
 

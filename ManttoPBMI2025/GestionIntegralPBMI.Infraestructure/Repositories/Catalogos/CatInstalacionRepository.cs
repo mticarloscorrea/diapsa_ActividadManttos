@@ -61,12 +61,12 @@ namespace GestionIntegralPBMI.Infraestructure.Repositories.Catalogos
         {
             return await _context.CAT_INSTALACIONEs
                 .Include(x => x.IdActivoNavigation)
-                .Where(x => x.idInstalacionEquipo == 1)
+                .Where(x => x.TipoRegistro == "INSTALACION")
                 .Select(x => new CatInstalacionResponse
                 {
                     IdInstalacion = x.IdInstalacion,
                     IdInstalacionUT = x.IdInstalacionUT,
-                    IdActivo = x.IdActivo,
+                    IdActivo = x.IdActivo.Value   ,
                     NombreActivo = x.IdActivoNavigation.DescripcionActivo,
                     DescripcionInstalacionSAP = x.DescripcionInstalacionSAP,
                     NombreCortoInstalacion = x.NombreCortoInstalacion,
@@ -87,12 +87,12 @@ namespace GestionIntegralPBMI.Infraestructure.Repositories.Catalogos
             return await _context.CAT_INSTALACIONEs
                 .Include(x => x.IdActivoNavigation)
                 .Where(x => x.IdInstalacion == id
-                    && x.idInstalacionEquipo == 1)
+                    && x.TipoRegistro == "INSTALACION")
                 .Select(x => new CatInstalacionResponse
                 {
                     IdInstalacion = x.IdInstalacion,
                     IdInstalacionUT = x.IdInstalacionUT,
-                    IdActivo = x.IdActivo,
+                    IdActivo = x.IdActivo.Value,
                     NombreActivo = x.IdActivoNavigation.DescripcionActivo,
                     DescripcionInstalacionSAP = x.DescripcionInstalacionSAP,
                     NombreCortoInstalacion = x.NombreCortoInstalacion,
@@ -125,7 +125,7 @@ namespace GestionIntegralPBMI.Infraestructure.Repositories.Catalogos
                 QuienAdministra = request.QuienAdministra,
                 UsuarioCreacion = usuario,
                 FechaCreacion = DateTime.Now,
-                idInstalacionEquipo = 1
+                TipoRegistro = "INSTALACION"
             };
 
             _context.CAT_INSTALACIONEs.Add(entidad);
@@ -155,7 +155,7 @@ namespace GestionIntegralPBMI.Infraestructure.Repositories.Catalogos
                     QuienAdministra = item.QuienAdministra,
                     UsuarioCreacion = usuario,
                     FechaCreacion = DateTime.Now,
-                    idInstalacionEquipo = 1
+                    TipoRegistro = "INSTALACION"
                 };
 
                 massAsync.Add(entidad);
@@ -473,7 +473,7 @@ namespace GestionIntegralPBMI.Infraestructure.Repositories.Catalogos
         {
             return await _context.CAT_INSTALACIONEs
                 .Include(x => x.IdActivoNavigation)
-                .Where(x => x.idInstalacionEquipo == 1)
+                .Where(x => x.TipoRegistro == "INSTALACION")
                 .Select(x => new CAT_INSTALACIONE
                 {
                     IdInstalacion = x.IdInstalacion,
@@ -503,7 +503,7 @@ namespace GestionIntegralPBMI.Infraestructure.Repositories.Catalogos
                 {
                     var request = new CatInstalacionRequest();
                     request.IdInstalacionUT = instalacion.IdInstalacionUT;
-                    request.IdActivo = instalacion.IdActivo;
+                    request.IdActivo = instalacion.IdActivo.Value  ;
                     request.DescripcionInstalacionSAP = instalacion.DescripcionInstalacionSAP;
                     request.NombreCortoInstalacion = instalacion.NombreCortoInstalacion;
                     request.Proceso = instalacion.Proceso;

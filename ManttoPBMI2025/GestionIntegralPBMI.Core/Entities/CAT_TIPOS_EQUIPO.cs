@@ -20,6 +20,4 @@ public partial class CAT_TIPOS_EQUIPO
     public string? UsuarioModificacion { get; set; }
 
     public virtual ICollection<Actividad> Actividads { get; set; } = new List<Actividad>();
-
-    public virtual ICollection<EQUIPO> EQUIPOs { get; set; } = new List<EQUIPO>();
 }

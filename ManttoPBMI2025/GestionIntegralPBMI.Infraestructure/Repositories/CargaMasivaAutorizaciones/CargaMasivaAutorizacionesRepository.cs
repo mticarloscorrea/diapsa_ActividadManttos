@@ -599,7 +599,7 @@ namespace GestionIntegralPBMI.Infraestructure.Repositories.CargaMasivaAutorizaci
                 {
                     IdInstalacion = x.IdInstalacion,
                     IdInstalacionUT = x.IdInstalacionUT,
-                    IdActivo = x.IdActivo,
+                    IdActivo = x.IdActivo.Value,
                     NombreActivo = x.IdActivoNavigation.DescripcionActivo,
                     DescripcionInstalacionSAP = x.DescripcionInstalacionSAP,
                     NombreCortoInstalacion = x.NombreCortoInstalacion,

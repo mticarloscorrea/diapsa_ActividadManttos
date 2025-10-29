@@ -20,4 +20,6 @@ public partial class CatCategorium
     public virtual ICollection<Actividad> Actividads { get; set; } = new List<Actividad>();
 
     public virtual ICollection<CatTipoActivoMantenimiento> CatTipoActivoMantenimientos { get; set; } = new List<CatTipoActivoMantenimiento>();
+
+    public virtual ICollection<EQUIPO> EQUIPOs { get; set; } = new List<EQUIPO>();
 }

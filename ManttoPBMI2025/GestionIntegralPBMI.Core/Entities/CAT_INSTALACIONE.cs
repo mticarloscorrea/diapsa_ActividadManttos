@@ -9,7 +9,7 @@ public partial class CAT_INSTALACIONE
 
     public string IdInstalacionUT { get; set; } = null!;
 
-    public int IdActivo { get; set; }
+    public int? IdActivo { get; set; }
 
     public string DescripcionInstalacionSAP { get; set; } = null!;
 
@@ -37,47 +37,35 @@ public partial class CAT_INSTALACIONE
 
     public string? UsuarioModificacion { get; set; }
 
-    public int? idInstalacionEquipo { get; set; }
+    public string TipoRegistro { get; set; } = null!;
 
-    public string? Municipio { get; set; }
-
-    public string? ClaseDucto { get; set; }
-
-    public string? DucDDV { get; set; }
-
-    public int? IdSubdireccion { get; set; }
+    public string? DuctoTipo { get; set; }
 
     public string? Origen { get; set; }
 
     public string? Destino { get; set; }
 
-    public double? LongitudKM { get; set; }
+    public decimal? LongitudKm { get; set; }
 
-    public string? TipoZonaDucto { get; set; }
+    public string? ManttoIntegralExterno { get; set; }
 
-    public string? NombreInstalacionDucto { get; set; }
+    public decimal? DiametroPulg { get; set; }
 
-    public double? DiametroNominalPulgadas { get; set; }
+    public decimal? LongitudClase12Km { get; set; }
 
-    public double? LongitudClaseMK { get; set; }
+    public int? Servicio { get; set; }
 
-    public string? TipoServicioDucto { get; set; }
+    public string? ClaveSapDucto { get; set; }
 
-    public string? EspecificacionTuberia { get; set; }
+    public string? CondicionFueraOperacion { get; set; }
 
-    public string? TipoDucto { get; set; }
+    public string? PrioridadAtencionTecEcon { get; set; }
 
-    public string? ClaveSAPDucto { get; set; }
-
-    public string? Prioridad { get; set; }
-
-    public string? Relevancia { get; set; }
-
-    public int? IdMunicipio { get; set; }
-
-    public int? IdEntidadFederativa { get; set; }
+    public string? RelevanciaEstrategica { get; set; }
 
     public virtual ICollection<EQUIPO> EQUIPOs { get; set; } = new List<EQUIPO>();
 
-    public virtual CAT_ACTIVO_PRODUCCION IdActivoNavigation { get; set; } = null!;
+    public virtual CAT_ACTIVO_PRODUCCION? IdActivoNavigation { get; set; }
+
+    public virtual CatTipoActivoMantenimiento? ServicioNavigation { get; set; }
 }

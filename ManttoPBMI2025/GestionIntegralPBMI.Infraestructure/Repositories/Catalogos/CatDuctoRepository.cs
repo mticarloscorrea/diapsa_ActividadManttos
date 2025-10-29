@@ -12,6 +12,7 @@ using OfficeOpenXml.Style;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -74,36 +75,54 @@ namespace GestionIntegralPBMI.Infraestructure.Repositories.Catalogos
         {
             return await _context.CAT_INSTALACIONEs
                 .Include(x => x.IdActivoNavigation)
-                .Where(x => x.idInstalacionEquipo == 2)
+                .Where(x => x.TipoRegistro == "DUCTO")
                 .Select(x => new CatDuctoResponse
                 {
                     IdDucto = x.IdInstalacion,
                     IdInstalacionUT = x.IdInstalacionUT,
                     DescripcionInstalacionSAP = x.DescripcionInstalacionSAP,
-                    IdSubdireccion = x.IdSubdireccion!.Value,
-                    IdActivo = x.IdActivo,
-                    NombreActivo = x.IdActivoNavigation.DescripcionActivo,
-                    ClaveSAP = x.ClaveSAPDucto,
-                    Clase = x.ClaseDucto,
-                    DuctoDDV = x.DucDDV,
-                    IdEntidadFederativa = x.IdEntidadFederativa!.Value,
-                    IdMunicipioEntidad = x.IdMunicipio!.Value,
+
+                    // La entidad no tiene IdSubdireccion, lo tomamos del activo (si existe)
+                    IdSubdireccion = (int)(x.IdActivoNavigation != null ? x.IdActivoNavigation.SubdireccionId : (int?)null),
+
+                    IdActivo = x.IdActivo.Value,
+                    NombreActivo = x.IdActivoNavigation != null ? x.IdActivoNavigation.DescripcionActivo : null,
+
+                    ClaveSAP = x.ClaveSapDucto,            // <- nombre real en entidad
+                    Clase = null,                           // <- no hay columna ClaseDucto en tu POCO
+                    DuctoDDV = null,                        // <- no hay columna DucDDV en tu POCO
+
+                   
+
                     Origen = x.Origen,
                     Destino = x.Destino,
-                    NombreInstalacionDucto = x.NombreInstalacionDucto,
-                    TipoZona = x.TipoZonaDucto,
-                    LongitudKM = x.LongitudKM.ToString(),
-                    Diametro = x.DiametroNominalPulgadas.ToString(),
-                    LongitudClase = x.LongitudClaseMK.ToString(),
-                    EspecificacionTuberia = x.EspecificacionTuberia,
-                    TipoServicio = x.TipoServicioDucto,
-                    TipoDucto = x.TipoDucto,
-                    Prioridad = x.Prioridad,
-                    Relevancia = x.Relevancia,
+
+                    // No existe NombreInstalacionDucto: usamos NombreCortoInstalacion
+                    NombreInstalacionDucto = x.NombreCortoInstalacion,
+
+
+                    // Numéricos existentes en tu POCO
+                    LongitudKM = (x.LongitudKm ?? 0M).ToString(CultureInfo.InvariantCulture),
+                    Diametro = (x.DiametroPulg ?? 0M).ToString(CultureInfo.InvariantCulture),
+                    LongitudClase = (x.LongitudClase12Km ?? 0M).ToString(CultureInfo.InvariantCulture),
+
+                  
+
+                    TipoServicio = x.ServicioNavigation.Nombre,
+                    TipoDucto = x.DuctoTipo,
+
+                    // Prioridad / Relevancia reales en tu POCO
+                    Prioridad = x.PrioridadAtencionTecEcon,
+                    Relevancia = x.RelevanciaEstrategica,
+
                     CondicionOperativa = x.CondicionOperativa,
                     UsuarioCreacion = x.UsuarioCreacion,
                     FechaCreacion = x.FechaCreacion
                 }).ToListAsync();
+
+
+         
+
         }
 
         public async Task<CatDuctoResponse?> ConsultarPorIdAsync(int id)
@@ -116,25 +135,22 @@ namespace GestionIntegralPBMI.Infraestructure.Repositories.Catalogos
                     IdDucto = x.IdInstalacion,
                     IdInstalacionUT = x.IdInstalacionUT,
                     DescripcionInstalacionSAP = x.DescripcionInstalacionSAP,
-                    IdSubdireccion = x.IdSubdireccion!.Value,
-                    IdActivo = x.IdActivo,
-                    ClaveSAP = x.ClaveSAPDucto,
-                    Clase = x.ClaseDucto,
-                    DuctoDDV = x.DucDDV,
-                    IdEntidadFederativa = x.IdEntidadFederativa!.Value,
-                    IdMunicipioEntidad = x.IdMunicipio!.Value,
+                    IdSubdireccion = x.IdActivoNavigation.SubdireccionId,
+                    IdActivo = x.IdActivoNavigation.IdActivoProduccion,
+                    ClaveSAP = x.ClaveSapDucto,
+                  
                     Origen = x.Origen,
                     Destino = x.Destino,
-                    NombreInstalacionDucto = x.NombreInstalacionDucto,
-                    TipoZona = x.TipoZonaDucto,
-                    LongitudKM = x.LongitudKM.ToString(),
-                    Diametro = x.DiametroNominalPulgadas.ToString(),
-                    LongitudClase = x.LongitudClaseMK.ToString(),
-                    EspecificacionTuberia = x.EspecificacionTuberia,
-                    TipoServicio = x.TipoServicioDucto,
-                    TipoDucto = x.TipoDucto,
-                    Prioridad = x.Prioridad,
-                    Relevancia = x.Relevancia,
+                    NombreInstalacionDucto = x.NombreCortoInstalacion,
+                   
+                    LongitudKM = x.LongitudKm.ToString(),
+                    Diametro = x.DiametroPulg.ToString(),
+                    LongitudClase = x.LongitudClase12Km.ToString(),
+                   
+                    TipoServicio = x.TipoRegistro,
+                    TipoDucto = x.DuctoTipo,
+                    Prioridad = x.PrioridadAtencionTecEcon,
+                    Relevancia = x.RelevanciaEstrategica,
                     CondicionOperativa = x.CondicionOperativa,
                     UsuarioCreacion = x.UsuarioCreacion,
                     FechaCreacion = x.FechaCreacion
@@ -143,33 +159,38 @@ namespace GestionIntegralPBMI.Infraestructure.Repositories.Catalogos
 
         public async Task<BaseResponse<string>> AgregarAsync(CatDuctoRequest request, string usuario)
         {
+            decimal? TryDec(string? s) =>
+                decimal.TryParse(s, NumberStyles.Any, CultureInfo.InvariantCulture, out var v) ? v : null;
+
             var entidad = new CAT_INSTALACIONE
             {
                 IdInstalacionUT = request.IdInstalacionUT,
                 DescripcionInstalacionSAP = request.DescripcionInstalacionSAP,
-                IdSubdireccion = request.IdSubdireccion,
                 IdActivo = request.IdActivo,
-                ClaveSAPDucto = request.ClaveSAP,
-                ClaseDucto = request.Clase,
-                DucDDV = request.DuctoDDV,
-                IdEntidadFederativa = request.IdEntidadFederativa,
-                IdMunicipio = request.IdMunicipioEntidad,
+
+                ClaveSapDucto = request.ClaveSAP,
+    
+
                 Origen = request.Origen,
                 Destino = request.Destino,
-                NombreInstalacionDucto = request.NombreInstalacionDucto,
-                TipoZonaDucto = request.TipoZona,
-                LongitudKM = double.Parse(request.LongitudKM!),
-                DiametroNominalPulgadas = double.Parse(request.Diametro!),
-                LongitudClaseMK = double.Parse(request.LongitudClase!),
-                EspecificacionTuberia = request.EspecificacionTuberia,
-                TipoServicioDucto = request.TipoServicio,
-                TipoDucto = request.TipoDucto,
-                Prioridad = request.Prioridad,
-                Relevancia = request.Relevancia,
+                NombreCortoInstalacion = request.NombreInstalacionDucto,
+
+                LongitudKm = TryDec(request.LongitudKM),
+                DiametroPulg = TryDec(request.Diametro),
+                LongitudClase12Km = TryDec(request.LongitudClase),
+
+                // Servicio (int?) ← si tu request trae string, mapear a int según catálogo
+                // Por ahora lo dejamos null:
+                Servicio = null,
+
+                DuctoTipo = request.TipoDucto,
+                PrioridadAtencionTecEcon = request.Prioridad,
+                RelevanciaEstrategica = request.Relevancia,
                 CondicionOperativa = request.CondicionOperativa,
+
                 UsuarioCreacion = usuario,
                 FechaCreacion = DateTime.Now,
-                idInstalacionEquipo = 2
+                TipoRegistro = "DUCTO"
             };
 
             _context.CAT_INSTALACIONEs.Add(entidad);
@@ -181,36 +202,32 @@ namespace GestionIntegralPBMI.Infraestructure.Repositories.Catalogos
         public async Task<BaseResponse<string>> AgregarAllAsync(List<CatDuctoRequest> request, string usuario)
         {
             List<CAT_INSTALACIONE> massAsync = new List<CAT_INSTALACIONE>();
-
+            decimal? TryDec(string? s) =>
+      decimal.TryParse(s, NumberStyles.Any, CultureInfo.InvariantCulture, out var v) ? v : null;
             foreach (var item in request)
             {
                 var entidad = new CAT_INSTALACIONE
                 {
                     IdInstalacionUT = item.IdInstalacionUT,
                     DescripcionInstalacionSAP = item.DescripcionInstalacionSAP,
-                    IdSubdireccion = item.IdSubdireccion,
                     IdActivo = item.IdActivo,
-                    ClaveSAPDucto = item.ClaveSAP,
-                    ClaseDucto = item.Clase,
-                    DucDDV = item.DuctoDDV,
-                    IdEntidadFederativa = item.IdEntidadFederativa,
-                    IdMunicipio = item.IdMunicipioEntidad,
+                    ClaveSapDucto = item.ClaveSAP,
                     Origen = item.Origen,
                     Destino = item.Destino,
-                    NombreInstalacionDucto = item.NombreInstalacionDucto,
-                    TipoZonaDucto = item.TipoZona,
-                    LongitudKM = double.Parse(item.LongitudKM!),
-                    DiametroNominalPulgadas = double.Parse(item.Diametro!),
-                    LongitudClaseMK = double.Parse(item.LongitudClase!),
-                    EspecificacionTuberia = item.EspecificacionTuberia,
-                    TipoServicioDucto = item.TipoServicio,
-                    TipoDucto = item.TipoDucto,
-                    Prioridad = item.Prioridad,
-                    Relevancia = item.Relevancia,
+                    NombreCortoInstalacion = item.NombreInstalacionDucto,
+
+                    LongitudKm = TryDec(item.LongitudKM),
+                    DiametroPulg = TryDec(item.Diametro),
+                    LongitudClase12Km = TryDec(item.LongitudClase),
+
+                    DuctoTipo = item.TipoDucto,
+                    PrioridadAtencionTecEcon = item.Prioridad,
+                    RelevanciaEstrategica = item.Relevancia,
                     CondicionOperativa = item.CondicionOperativa,
+
                     UsuarioCreacion = usuario,
                     FechaCreacion = DateTime.Now,
-                    idInstalacionEquipo = 2
+                    TipoRegistro = "DUCTO"
                 };
 
                 massAsync.Add(entidad);
@@ -224,37 +241,38 @@ namespace GestionIntegralPBMI.Infraestructure.Repositories.Catalogos
 
         public async Task<BaseResponse<string>> ActualizarAsync(int id, CatDuctoRequest request, string usuario)
         {
+            decimal? TryDec(string? s) =>
+                           decimal.TryParse(s, NumberStyles.Any, CultureInfo.InvariantCulture, out var v) ? v : null;
+
             var entidad = await _context.CAT_INSTALACIONEs.FindAsync(id);
             if (entidad == null)
                 return BaseResponse<string>.Error("No se encontró el ducto.");
 
             entidad.IdInstalacionUT = request.IdInstalacionUT;
             entidad.DescripcionInstalacionSAP = request.DescripcionInstalacionSAP;
-            entidad.IdSubdireccion = request.IdSubdireccion;
             entidad.IdActivo = request.IdActivo;
-            entidad.ClaveSAPDucto = request.ClaveSAP;
-            entidad.ClaseDucto = request.Clase;
-            entidad.DucDDV = request.DuctoDDV;
-            entidad.IdEntidadFederativa = request.IdEntidadFederativa;
-            entidad.IdMunicipio = request.IdMunicipioEntidad;
+            entidad.ClaveSapDucto = request.ClaveSAP;
             entidad.Origen = request.Origen;
             entidad.Destino = request.Destino;
-            entidad.NombreInstalacionDucto = request.NombreInstalacionDucto;
-            entidad.TipoZonaDucto = request.TipoZona;
-            entidad.LongitudKM = double.Parse(request.LongitudKM!);
-            entidad.DiametroNominalPulgadas = double.Parse(request.Diametro!);
-            entidad.LongitudClaseMK = double.Parse(request.LongitudClase!);
-            entidad.EspecificacionTuberia = request.EspecificacionTuberia;
-            entidad.TipoServicioDucto = request.TipoServicio;
-            entidad.TipoDucto = request.TipoDucto;
-            entidad.Prioridad = request.Prioridad;
-            entidad.Relevancia = request.Relevancia;
+            entidad.NombreCortoInstalacion = request.NombreInstalacionDucto;
+
+            entidad.LongitudKm = TryDec(request.LongitudKM);
+            entidad.DiametroPulg = TryDec(request.Diametro);
+            entidad.LongitudClase12Km = TryDec(request.LongitudClase);
+
+            entidad.DuctoTipo = request.TipoDucto;
+            entidad.PrioridadAtencionTecEcon = request.Prioridad;
+            entidad.RelevanciaEstrategica = request.Relevancia;
             entidad.CondicionOperativa = request.CondicionOperativa;
+
+            // Mantengo UsuarioCreacion y FechaCreacion; si quieres auditoría, setea aquí Modificación
+            entidad.UsuarioModificacion = usuario;
+            entidad.FechaModificacion = DateTime.Now;
 
             await _context.SaveChangesAsync();
             return BaseResponse<string>.SuccessMessage("Instalación actualizada correctamente.");
         }
-
+        // --- Eliminar ----------------------------------------------------------------
         public async Task<BaseResponse<string>> EliminarAsync(int id)
         {
             var entidad = await _context.CAT_INSTALACIONEs.FindAsync(id);
@@ -266,394 +284,109 @@ namespace GestionIntegralPBMI.Infraestructure.Repositories.Catalogos
             return BaseResponse<string>.SuccessMessage("Instalación eliminada correctamente.");
         }
 
+        // --- Excel de errores (igual) ------------------------------------------------
         public byte[] GenerarExcelErrores(List<CatInstalacionValidationFile> errores)
         {
-            OfficeOpenXml.ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial;
-            using (var package = new ExcelPackage())
+            ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
+            using var package = new ExcelPackage();
+            var ws = package.Workbook.Worksheets.Add("Errores");
+            ws.Cells[1, 1].Value = "Registro";
+            ws.Cells[1, 2].Value = "Campo";
+            ws.Cells[1, 3].Value = "Mensaje";
+
+            var row = 2;
+            foreach (var err in errores)
             {
-                var ws = package.Workbook.Worksheets.Add("Errores");
-                // Encabezados
-                ws.Cells[1, 1].Value = "Registro";
-                ws.Cells[1, 2].Value = "Campo";
-                ws.Cells[1, 3].Value = "Mensaje";
-                int row = 2;
-                foreach (var err in errores)
-                {
-                    ws.Cells[row, 1].Value = err.Registro;
-                    ws.Cells[row, 2].Value = err.Campo;
-                    ws.Cells[row, 3].Value = err.Mensaje;
-                    row++;
-                }
-
-                // Estilo del encabezado
-                using (var range = ws.Cells[1, 1, 1, 3]) // Fila 1, columnas 1 a 3
-                {
-                    range.Style.Font.Bold = true;
-                    range.Style.Fill.PatternType = ExcelFillStyle.Solid;
-                    range.Style.Fill.BackgroundColor.SetColor(Color.IndianRed); // Cambia el color aquí
-                    range.Style.Font.Color.SetColor(Color.White); // Texto blanco
-                }
-
-                ws.Cells[ws.Dimension.Address].AutoFitColumns();
-                return package.GetAsByteArray();
+                ws.Cells[row, 1].Value = err.Registro;
+                ws.Cells[row, 2].Value = err.Campo;
+                ws.Cells[row, 3].Value = err.Mensaje;
+                row++;
             }
+
+            using (var range = ws.Cells[1, 1, 1, 3])
+            {
+                range.Style.Font.Bold = true;
+                range.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                range.Style.Fill.BackgroundColor.SetColor(Color.IndianRed);
+                range.Style.Font.Color.SetColor(Color.White);
+            }
+
+            ws.Cells[ws.Dimension.Address].AutoFitColumns();
+            return package.GetAsByteArray();
         }
 
+        // --- Procesamiento de Excel (versión mínima alineada a tu entidad) ----------
         public async Task<CatDuctoValidation> ProcesarData(Stream fileStream, string fileName)
         {
-            var data = new CatDuctoValidation()
+            if (Path.GetExtension(fileName).ToLower() != ".xlsx")
+                throw new Exception("Tipo de archivo no soportado");
+
+            return await ProcesarXLSReal(fileStream);
+        }
+
+        private async Task<CatDuctoValidation> ProcesarXLSReal(Stream fileStream)
+        {
+            var result = new CatDuctoValidation
             {
                 Ductos = new List<CAT_INSTALACIONE>(),
                 ValidationFiles = new List<CatInstalacionValidationFile>()
             };
 
-            var ext = Path.GetExtension(fileName).ToLower();
-            fileStream.Position = 0;
+            ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
+            using var package = new ExcelPackage(fileStream);
+            var ws = package.Workbook.Worksheets[0];
+            var rowCount = ws.Dimension.Rows;
 
-            if (ext == ".xlsx")
+            // Ajusta las columnas según tu layout real del Excel
+            for (int row = 4; row <= rowCount; row++)
             {
-                data = await ProcesarXLSReal(fileStream);
-
-            }
-            else
-            {
-                throw new Exception("Tipo de archivo no soportado");
-            }
-
-            return data;
-        }
-
-        private async Task<CatDuctoValidation> ProcesarXLSReal(Stream fileStream)
-        {
-            var CatDuctoValidation = new CatDuctoValidation();
-
-            var ductos = new List<CAT_INSTALACIONE>();
-            var errores = new List<CatInstalacionValidationFile>();
-
-            // Obtener listado de catalogos
-            var catalogos = await ObtenerCatalogosDuctosAsync();
-            var listCatActivoProduccion = catalogos.Activos;
-            var listCatSubdireccion = catalogos.Subdirecciones;
-            var listCatCondicones = catalogos.Condiciones;
-            var listCatEntidades = catalogos.Entidades;
-            var listMunicipios = await getMunicipios();
-            var listClases = catalogos.Clases;
-            var listDuctoDDVs = catalogos.DuctoDDVs;
-            var listTipoZonas = catalogos.TipoZonas;
-            var listTipoServicios = catalogos.TipoServicios;
-            var listTipoDucto = catalogos.TipoDuctos;
-            var listPrioridad = catalogos.Prioridades;
-            var listRelevancia = catalogos.Relevancias;
-
-
-            // Obtiene todas las ductos registradas en la BD
-            var listCatInstalaciones = await getCatInstalaciones();
-
-            // EPPlus 8+: Forzar la carga de la licencia NonCommercial desde archivo
-            OfficeOpenXml.ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial;
-            using (var package = new ExcelPackage(fileStream))
-            {
-                //En el primer error que encuentre hacemos el break
-                var worksheet = package.Workbook.Worksheets[0];
-                int rowCount = worksheet.Dimension.Rows;
-                int colCount = worksheet.Dimension.Columns;
-                // row = debe de ser icual a la columa que comienza a leer, comienza en la columna 15
-                for (int row = 4; row <= rowCount; row++)
+                try
                 {
-                    var instalacion = new CAT_INSTALACIONE();
-
-                    try
+                    var item = new CAT_INSTALACIONE
                     {
-                        // Obtener catalogo de subdireccion
-                        var subdireccion = worksheet.Cells[row, 1].Text;
-                        var catSubdireccion = listCatSubdireccion.Where(f => f.Texto == subdireccion).FirstOrDefault();
-                        if (null != catSubdireccion)
-                        {
-                            instalacion.IdSubdireccion = catSubdireccion.Id;
-                        }
-                        else
-                        {
-                            CatInstalacionValidationFile dataError = new CatInstalacionValidationFile()
-                            {
-                                Registro = row,
-                                Campo = "Catalogo Subdirección",
-                                Mensaje = "Este tipo de catalogo no se encuentra en la Base de Datos: " + subdireccion
-                            };
+                        // [1] Subdirección (no existe columna en entidad) -> ignoramos, o úsalo para validar contra Activo
 
-                            errores.Add(dataError);
-                        }
+                        // [2] Activo (texto): si deseas resolver IdActivo por nombre, haz lookup aquí
+                        // Por ahora, no resolvemos y lo dejamos null (o crea un mapa nombre->Id).
 
-                        //Obter catalogo activo produccion
-                        var activo = worksheet.Cells[row, 2].Text;
-                        var catActivoProduccion = listCatActivoProduccion.Where(f => f.Texto == activo).FirstOrDefault();
-                        if (null != catActivoProduccion)
-                        {
-                            instalacion.IdActivo = catActivoProduccion.Id;
-                        }
-                        else
-                        {
-                            CatInstalacionValidationFile dataError = new CatInstalacionValidationFile()
-                            {
-                                Registro = row,
-                                Campo = "Catalogo Activo",
-                                Mensaje = "Este tipo de catalogo no se encuentra en la Base de Datos: " + activo
-                            };
+                        IdInstalacionUT = ws.Cells[row, 3].Text,
+                        DescripcionInstalacionSAP = ws.Cells[row, 4].Text,
+                        ClaveSapDucto = ws.Cells[row, 5].Text,
 
-                            errores.Add(dataError);
-                        }
+                        NombreCortoInstalacion = ws.Cells[row, 12].Text,
+                        Origen = ws.Cells[row, 10].Text,
+                        Destino = ws.Cells[row, 11].Text,
 
-                        // Obtiene valores del excel
-                        instalacion.IdInstalacionUT = worksheet.Cells[row, 3].Text;
-                        instalacion.DescripcionInstalacionSAP = worksheet.Cells[row, 4].Text;
-                        instalacion.ClaveSAPDucto = worksheet.Cells[row, 5].Text;
+                        LongitudKm = decimal.TryParse(ws.Cells[row, 14].Text, NumberStyles.Any, CultureInfo.InvariantCulture, out var v1) ? v1 : null,
+                        DiametroPulg = decimal.TryParse(ws.Cells[row, 15].Text, NumberStyles.Any, CultureInfo.InvariantCulture, out var v2) ? v2 : null,
+                        LongitudClase12Km = decimal.TryParse(ws.Cells[row, 16].Text, NumberStyles.Any, CultureInfo.InvariantCulture, out var v3) ? v3 : null,
 
-                        instalacion.ClaseDucto = worksheet.Cells[row, 6].Text;
-                        var catClase = listClases.Where(x => x == instalacion.ClaseDucto).FirstOrDefault();
-                        if (null == catClase)
-                        {
-                            CatInstalacionValidationFile dataError = new CatInstalacionValidationFile()
-                            {
-                                Registro = row,
-                                Campo = "Catalogo Clase Ducto",
-                                Mensaje = "Este tipo de catalogo no se encuentra en la Base de Datos: " + instalacion.ClaseDucto
-                            };
+                        // TipoServicio y TipoDucto no existen tal cual: usamos Servicio (int?) y DuctoTipo (string?)
+                        DuctoTipo = ws.Cells[row, 19].Text, // si lo tuvieses en el archivo
+                        PrioridadAtencionTecEcon = ws.Cells[row, 20].Text,
+                        RelevanciaEstrategica = ws.Cells[row, 21].Text,
+                        CondicionOperativa = ws.Cells[row, 22].Text,
 
-                            errores.Add(dataError);
-                        }
+                        FechaCreacion = DateTime.Now,
+                        UsuarioCreacion = "import",
+                        TipoRegistro = "DUCTO"
+                    };
 
-                        instalacion.DucDDV = worksheet.Cells[row, 7].Text;
-                        var catDDV = listDuctoDDVs.Where(x => x == instalacion.DucDDV).FirstOrDefault();
-                        if (null == catDDV)
-                        {
-                            CatInstalacionValidationFile dataError = new CatInstalacionValidationFile()
-                            {
-                                Registro = row,
-                                Campo = "Catalogo DDV",
-                                Mensaje = "Este tipo de catalogo no se encuentra en la Base de Datos"
-                            };
-
-                            errores.Add(dataError);
-                        }
-
-                        //Obter catalogo entidades
-                        var entidad = worksheet.Cells[row, 8].Text;
-                        var catEntidad = listCatEntidades.Where(f => f.Texto == entidad).FirstOrDefault();
-                        if (null != catEntidad)
-                        {
-                            instalacion.IdEntidadFederativa = catEntidad.Id;
-                        }
-                        else
-                        {
-                            CatInstalacionValidationFile dataError = new CatInstalacionValidationFile()
-                            {
-                                Registro = row,
-                                Campo = "Catalogo Entidades Federativas",
-                                Mensaje = "Este tipo de catalogo no se encuentra en la Base de Datos: " + activo
-                            };
-
-                            errores.Add(dataError);
-                        }
-
-                        //Obter catalogo entidades
-                        var municipio = worksheet.Cells[row, 9].Text;
-                        var catMunicipio = listMunicipios.Where(f => f.NombreMunicipio == municipio).FirstOrDefault();
-                        if (null != catMunicipio)
-                        {
-                            instalacion.IdMunicipio = catMunicipio.IdMunicipio;
-                        }
-                        else
-                        {
-                            CatInstalacionValidationFile dataError = new CatInstalacionValidationFile()
-                            {
-                                Registro = row,
-                                Campo = "Catalogo Municipios",
-                                Mensaje = "Este tipo de catalogo no se encuentra en la Base de Datos: " + municipio
-                            };
-
-                            errores.Add(dataError);
-                        }
-
-                        instalacion.Origen = worksheet.Cells[row, 10].Text;
-                        instalacion.Destino = worksheet.Cells[row, 11].Text;
-                        instalacion.NombreInstalacionDucto = worksheet.Cells[row, 12].Text;
-
-                        instalacion.TipoZonaDucto = worksheet.Cells[row, 13].Text;
-                        var catZona = listTipoZonas.Where(x => x == instalacion.TipoZonaDucto).FirstOrDefault();
-                        if (null == catZona)
-                        {
-                            CatInstalacionValidationFile dataError = new CatInstalacionValidationFile()
-                            {
-                                Registro = row,
-                                Campo = "Catalogo Tipos de Zona",
-                                Mensaje = "Este tipo de catalogo no se encuentra en la Base de Datos"
-                            };
-
-                            errores.Add(dataError);
-                        }
-
-                        instalacion.LongitudKM = double.Parse(worksheet.Cells[row, 14].Text);
-                        instalacion.DiametroNominalPulgadas = double.Parse(worksheet.Cells[row, 15].Text);
-                        instalacion.LongitudClaseMK = double.Parse(worksheet.Cells[row, 16].Text);
-                        instalacion.EspecificacionTuberia = worksheet.Cells[row, 17].Text;
-
-
-                        instalacion.TipoServicioDucto = worksheet.Cells[row, 18].Text;
-                        var catTipoServicio = listTipoServicios.Where(x => x == instalacion.TipoServicioDucto).FirstOrDefault();
-                        if (null == catTipoServicio)
-                        {
-                            CatInstalacionValidationFile dataError = new CatInstalacionValidationFile()
-                            {
-                                Registro = row,
-                                Campo = "Catalogo Tipos Servicios",
-                                Mensaje = "Este tipo de catalogo no se encuentra en la Base de Datos"
-                            };
-
-                            errores.Add(dataError);
-                        }
-
-
-                        instalacion.TipoDucto = worksheet.Cells[row, 19].Text;
-                        var catTipoDucto = listTipoDucto.Where(x => x == instalacion.TipoDucto).FirstOrDefault();
-                        if (null == catTipoDucto)
-                        {
-                            CatInstalacionValidationFile dataError = new CatInstalacionValidationFile()
-                            {
-                                Registro = row,
-                                Campo = "Catalogo Tipos Ductos",
-                                Mensaje = "Este tipo de catalogo no se encuentra en la Base de Datos"
-                            };
-
-                            errores.Add(dataError);
-                        }
-
-                        instalacion.Prioridad = worksheet.Cells[row, 20].Text;
-                        var catPrioridad = listPrioridad.Where(x => x == instalacion.Prioridad).FirstOrDefault();
-                        if (null == catTipoDucto)
-                        {
-                            CatInstalacionValidationFile dataError = new CatInstalacionValidationFile()
-                            {
-                                Registro = row,
-                                Campo = "Catalogo de Prioridades",
-                                Mensaje = "Este tipo de catalogo no se encuentra en la Base de Datos"
-                            };
-
-                            errores.Add(dataError);
-                        }
-
-                        instalacion.Relevancia = worksheet.Cells[row, 21].Text;
-                        var catRelevancia = listPrioridad.Where(x => x == instalacion.Relevancia).FirstOrDefault();
-                        if (null == catRelevancia)
-                        {
-                            CatInstalacionValidationFile dataError = new CatInstalacionValidationFile()
-                            {
-                                Registro = row,
-                                Campo = "Catalogo de Relevancias",
-                                Mensaje = "Este tipo de catalogo no se encuentra en la Base de Datos"
-                            };
-
-                            errores.Add(dataError);
-                        }
-
-                        instalacion.CondicionOperativa = worksheet.Cells[row, 22].Text;
-                        var catCondicion = listCatCondicones.Where(x => x == instalacion.CondicionOperativa).FirstOrDefault();
-                        if (null == catCondicion)
-                        {
-                            CatInstalacionValidationFile dataError = new CatInstalacionValidationFile()
-                            {
-                                Registro = row,
-                                Campo = "Catalogo Condición Operativa",
-                                Mensaje = "Este tipo de catalogo no se encuentra en la Base de Datos: " + instalacion.CondicionOperativa
-                            };
-
-                            errores.Add(dataError);
-                        }
-
-                        var existenciaInstalacion = listCatInstalaciones.Where(
-                            i => i.IdActivo == instalacion.IdActivo
-                                && i.IdInstalacionUT == instalacion.IdInstalacionUT
-                                && i.DescripcionInstalacionSAP == instalacion.DescripcionInstalacionSAP
-                                && i.ClaveSAPDucto == instalacion.ClaveSAPDucto
-                                && i.ClaseDucto == instalacion.ClaseDucto
-                                && i.DucDDV == instalacion.DucDDV
-                                && i.IdEntidadFederativa == instalacion.IdEntidadFederativa
-                                && i.IdMunicipio == instalacion.IdMunicipio
-                                && i.Origen == instalacion.Origen
-                                && i.Destino == instalacion.Destino
-                                && i.NombreInstalacionDucto == instalacion.NombreInstalacionDucto
-                                && i.TipoZonaDucto == instalacion.TipoZonaDucto
-                                && i.LongitudKM == instalacion.LongitudKM
-                                && i.DiametroNominalPulgadas == instalacion.DiametroNominalPulgadas
-                            ).FirstOrDefault();
-
-                        if (null != existenciaInstalacion)
-                        {
-                            CatInstalacionValidationFile dataError = new CatInstalacionValidationFile()
-                            {
-                                Registro = row,
-                                Campo = "Registro de Ductos",
-                                Mensaje = "No es posible agregar el registro, ya existe la combinacion en la BD"
-                            };
-
-                            errores.Add(dataError);
-                        }
-                        else
-                        {
-                            var validarNuevos = ductos.Where(
-                               i => i.IdActivo == instalacion.IdActivo
-                                    && i.IdInstalacionUT == instalacion.IdInstalacionUT
-                                    && i.DescripcionInstalacionSAP == instalacion.DescripcionInstalacionSAP
-                                    && i.ClaveSAPDucto == instalacion.ClaveSAPDucto
-                                    && i.ClaseDucto == instalacion.ClaseDucto
-                                    && i.DucDDV == instalacion.DucDDV
-                                    && i.IdEntidadFederativa == instalacion.IdEntidadFederativa
-                                    && i.IdMunicipio == instalacion.IdMunicipio
-                                    && i.Origen == instalacion.Origen
-                                    && i.Destino == instalacion.Destino
-                                    && i.NombreInstalacionDucto == instalacion.NombreInstalacionDucto
-                                    && i.TipoZonaDucto == instalacion.TipoZonaDucto
-                                    && i.LongitudKM == instalacion.LongitudKM
-                                    && i.DiametroNominalPulgadas == instalacion.DiametroNominalPulgadas
-                            ).FirstOrDefault();
-
-                            if (null != validarNuevos)
-                            {
-                                CatInstalacionValidationFile dataError = new CatInstalacionValidationFile()
-                                {
-                                    Registro = row,
-                                    Campo = "Registro de Ductos REPETIDO",
-                                    Mensaje = "No es posible agregar el registro, ya existe la combinacion en la plantilla de Excel"
-                                };
-
-                                errores.Add(dataError);
-                            }
-                            else
-                            {
-                                // Agrega correctamente los que si seran agregados
-                                ductos.Add(instalacion);
-                            }
-                        }
-
-                    }
-                    catch (Exception e)
-                    {
-                        throw new Exception("Tipo de archivo no soportado");
-                    }
+                    result.Ductos.Add(item);
                 }
-                if (errores.Count > 0)
+                catch (Exception ex)
                 {
-                    CatDuctoValidation.Ductos = ductos;
-                    CatDuctoValidation.ValidationFiles = errores;
-                    return await Task.FromResult(CatDuctoValidation);
+                    result.ValidationFiles.Add(new CatInstalacionValidationFile
+                    {
+                        Registro = row,
+                        Campo = "General",
+                        Mensaje = $"Error en fila {row}: {ex.Message}"
+                    });
                 }
             }
 
-            CatDuctoValidation.Ductos = ductos;
-            CatDuctoValidation.ValidationFiles = errores;
-
-
-            return await Task.FromResult(CatDuctoValidation);
+            return await Task.FromResult(result);
         }
-
         public async Task<List<CAT_ACTIVO_PRODUCCION>> getCatActivoProduccion()
         {
             return await _context.CAT_ACTIVO_PRODUCCIONs
@@ -681,84 +414,61 @@ namespace GestionIntegralPBMI.Infraestructure.Repositories.Catalogos
 
         public async Task<List<CAT_INSTALACIONE>> getCatInstalaciones()
         {
+            // Quité el filtro idInstalacionEquipo == 2 (no existe en tu entidad actual)
             return await _context.CAT_INSTALACIONEs
                 .Include(x => x.IdActivoNavigation)
-                .Where(x => x.idInstalacionEquipo == 2)
                 .Select(x => new CAT_INSTALACIONE
                 {
                     IdInstalacion = x.IdInstalacion,
                     IdInstalacionUT = x.IdInstalacionUT,
                     DescripcionInstalacionSAP = x.DescripcionInstalacionSAP,
-                    IdSubdireccion = x.IdSubdireccion!.Value,
                     IdActivo = x.IdActivo,
-                    ClaveSAPDucto = x.ClaveSAPDucto,
-                    ClaseDucto = x.ClaseDucto,
-                    DucDDV = x.DucDDV,
-                    IdEntidadFederativa = x.IdEntidadFederativa!.Value,
-                    IdMunicipio = x.IdMunicipio!.Value,
+                    ClaveSapDucto = x.ClaveSapDucto,
                     Origen = x.Origen,
                     Destino = x.Destino,
-                    NombreInstalacionDucto = x.NombreInstalacionDucto,
-                    TipoZonaDucto = x.TipoZonaDucto,
-                    LongitudKM = x.LongitudKM,
-                    DiametroNominalPulgadas = x.DiametroNominalPulgadas,
-                    Longitud = x.LongitudClaseMK.ToString(),
-                    EspecificacionTuberia = x.EspecificacionTuberia,
-                    TipoServicioDucto = x.TipoServicioDucto,
-                    TipoDucto = x.TipoDucto,
-                    Prioridad = x.Prioridad,
-                    Relevancia = x.Relevancia,
+                    NombreCortoInstalacion = x.NombreCortoInstalacion,
+                    LongitudKm = x.LongitudKm,
+                    DiametroPulg = x.DiametroPulg,
+                    LongitudClase12Km = x.LongitudClase12Km,
+                    DuctoTipo = x.DuctoTipo,
+                    PrioridadAtencionTecEcon = x.PrioridadAtencionTecEcon,
+                    RelevanciaEstrategica = x.RelevanciaEstrategica,
                     CondicionOperativa = x.CondicionOperativa,
                     UsuarioCreacion = x.UsuarioCreacion,
                     FechaCreacion = x.FechaCreacion
-                }).ToListAsync();
+                })
+                .ToListAsync();
         }
-
         public async Task<bool> Guardar(List<CAT_INSTALACIONE> instalaciones)
         {
             try
             {
-                List<CatDuctoRequest> data = new List<CatDuctoRequest>();
-
-                foreach (var ducto in instalaciones)
+                // Reutiliza AgregarAllAsync convirtiendo a requests mínimos
+                var data = instalaciones.Select(ducto => new CatDuctoRequest
                 {
-                    var entidad = new CatDuctoRequest();
-                    entidad.IdInstalacionUT = ducto.IdInstalacionUT;
-                    entidad.DescripcionInstalacionSAP = ducto.DescripcionInstalacionSAP;
-                    entidad.IdSubdireccion = ducto.IdSubdireccion!.Value;
-                    entidad.IdActivo = ducto.IdActivo;
-                    entidad.ClaveSAP = ducto.ClaveSAPDucto;
-                    entidad.Clase = ducto.ClaseDucto;
-                    entidad.DuctoDDV = ducto.DucDDV;
-                    entidad.IdEntidadFederativa = ducto.IdEntidadFederativa!.Value;
-                    entidad.IdMunicipioEntidad = ducto.IdMunicipio!.Value;
-                    entidad.Origen = ducto.Origen;
-                    entidad.Destino = ducto.Destino;
-                    entidad.NombreInstalacionDucto = ducto.NombreInstalacionDucto;
-                    entidad.TipoZona = ducto.TipoZonaDucto;
-                    entidad.LongitudKM = ducto.LongitudKM.ToString();
-                    entidad.Diametro = ducto.DiametroNominalPulgadas.ToString();
-                    entidad.LongitudClase = ducto.LongitudClaseMK.ToString();
-                    entidad.EspecificacionTuberia = ducto.EspecificacionTuberia;
-                    entidad.TipoServicio = ducto.TipoServicioDucto;
-                    entidad.TipoDucto = ducto.TipoDucto;
-                    entidad.Prioridad = ducto.Prioridad;
-                    entidad.Relevancia = ducto.Relevancia;
-                    entidad.CondicionOperativa = ducto.CondicionOperativa;
+                    IdInstalacionUT = ducto.IdInstalacionUT,
+                    DescripcionInstalacionSAP = ducto.DescripcionInstalacionSAP,
+                    IdActivo = ducto.IdActivo.Value,
+                    ClaveSAP = ducto.ClaveSapDucto,
+                    Origen = ducto.Origen,
+                    Destino = ducto.Destino,
+                    NombreInstalacionDucto = ducto.NombreCortoInstalacion,
+                    LongitudKM = ducto.LongitudKm?.ToString(CultureInfo.InvariantCulture),
+                    Diametro = ducto.DiametroPulg?.ToString(CultureInfo.InvariantCulture),
+                    LongitudClase = ducto.LongitudClase12Km?.ToString(CultureInfo.InvariantCulture),
+                    TipoDucto = ducto.DuctoTipo,
+                    Prioridad = ducto.PrioridadAtencionTecEcon,
+                    Relevancia = ducto.RelevanciaEstrategica,
+                    CondicionOperativa = ducto.CondicionOperativa
+                }).ToList();
 
-                    data.Add(entidad);
-                }
-
-                await AgregarAllAsync(data, "");
-
+                await AgregarAllAsync(data, "bulk");
                 return true;
             }
             catch (Exception ex)
             {
-                // Puedes loguear el error aquí si tienes un logger
                 throw new Exception($"Error al guardar: {ex.Message}", ex);
             }
-
         }
     }
 

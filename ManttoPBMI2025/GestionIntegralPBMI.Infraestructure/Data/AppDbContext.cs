@@ -34,6 +34,20 @@ namespace GestionIntegralPBMI.Infraestructure.Data
 
         public virtual DbSet<ActividadFrecuencium> ActividadFrecuencia { get; set; }
 
+        public virtual DbSet<AspNetRole> AspNetRoles { get; set; }
+
+        public virtual DbSet<AspNetRoleClaim> AspNetRoleClaims { get; set; }
+
+        public virtual DbSet<AspNetUser> AspNetUsers { get; set; }
+
+        public virtual DbSet<AspNetUserClaim> AspNetUserClaims { get; set; }
+
+        public virtual DbSet<AspNetUserLogin> AspNetUserLogins { get; set; }
+
+        public virtual DbSet<AspNetUserRole> AspNetUserRoles { get; set; }
+
+        public virtual DbSet<AspNetUserToken> AspNetUserTokens { get; set; }
+
         public virtual DbSet<Autorizacion> Autorizacions { get; set; }
 
         public virtual DbSet<CAT_ACTIVIDADES_PRINCIPALE> CAT_ACTIVIDADES_PRINCIPALEs { get; set; }
@@ -130,6 +144,8 @@ namespace GestionIntegralPBMI.Infraestructure.Data
 
         public virtual DbSet<MontoPresupuestalActivo> MontoPresupuestalActivos { get; set; }
 
+        public virtual DbSet<NivelesEquipo> NivelesEquipos { get; set; }
+
         public virtual DbSet<Permiso> Permisos { get; set; }
 
         public virtual DbSet<Persona> Personas { get; set; }
@@ -140,15 +156,22 @@ namespace GestionIntegralPBMI.Infraestructure.Data
 
         public virtual DbSet<RolUsuario> RolUsuarios { get; set; }
 
+        public virtual DbSet<STG_EQUIPO> STG_EQUIPOs { get; set; }
+
         public virtual DbSet<Usuario> Usuarios { get; set; }
 
         public virtual DbSet<Usuario_Permiso_Sector> Usuario_Permiso_Sectors { get; set; }
 
         public virtual DbSet<Usuarios_Nivel> Usuarios_Nivels { get; set; }
 
+        public virtual DbSet<VW_CONTRATOS_COMPLETO> VW_CONTRATOS_COMPLETOs { get; set; }
+
+        public virtual DbSet<V_FORMATO_PBI_COMPLETO> V_FORMATO_PBI_COMPLETOs { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            base.OnModelCreating(modelBuilder);
+            modelBuilder.UseCollation("SQL_Latin1_General_CP1_CI_AS");
+
             modelBuilder.Entity<ACTIVIDADES_DETALLE>(entity =>
             {
                 entity.HasKey(e => e.ID_ACTIVIDADDETALLE).HasName("PK__ACTIVIDA__CFDBD5FA1CF05ECB");
@@ -453,6 +476,67 @@ namespace GestionIntegralPBMI.Infraestructure.Data
                     .HasForeignKey(d => d.IdFrecuencia)
                     .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_ActividadFrecuencia_Frecuencia");
+            });
+
+            modelBuilder.Entity<AspNetRole>(entity =>
+            {
+                entity.HasNoKey();
+
+                entity.Property(e => e.Id).HasMaxLength(450);
+                entity.Property(e => e.Name).HasMaxLength(256);
+                entity.Property(e => e.NormalizedName).HasMaxLength(256);
+            });
+
+            modelBuilder.Entity<AspNetRoleClaim>(entity =>
+            {
+                entity.HasNoKey();
+
+                entity.Property(e => e.RoleId).HasMaxLength(450);
+            });
+
+            modelBuilder.Entity<AspNetUser>(entity =>
+            {
+                entity.HasKey(e => e.Id).HasName("PK__AspNetUs__3214EC070BB0648A");
+
+                entity.Property(e => e.Email).HasMaxLength(256);
+                entity.Property(e => e.NormalizedEmail).HasMaxLength(256);
+                entity.Property(e => e.NormalizedUserName).HasMaxLength(256);
+                entity.Property(e => e.PhoneNumber).HasMaxLength(15);
+                entity.Property(e => e.UserName).HasMaxLength(256);
+            });
+
+            modelBuilder.Entity<AspNetUserClaim>(entity =>
+            {
+                entity.HasNoKey();
+
+                entity.Property(e => e.UserId).HasMaxLength(450);
+            });
+
+            modelBuilder.Entity<AspNetUserLogin>(entity =>
+            {
+                entity.HasNoKey();
+
+                entity.Property(e => e.LoginProvider).HasMaxLength(450);
+                entity.Property(e => e.ProviderDisplayName).HasMaxLength(256);
+                entity.Property(e => e.ProviderKey).HasMaxLength(450);
+                entity.Property(e => e.UserId).HasMaxLength(450);
+            });
+
+            modelBuilder.Entity<AspNetUserRole>(entity =>
+            {
+                entity.HasNoKey();
+
+                entity.Property(e => e.RoleId).HasMaxLength(450);
+                entity.Property(e => e.UserId).HasMaxLength(450);
+            });
+
+            modelBuilder.Entity<AspNetUserToken>(entity =>
+            {
+                entity.HasNoKey();
+
+                entity.Property(e => e.LoginProvider).HasMaxLength(450);
+                entity.Property(e => e.Name).HasMaxLength(450);
+                entity.Property(e => e.UserId).HasMaxLength(450);
             });
 
             modelBuilder.Entity<Autorizacion>(entity =>
@@ -822,11 +906,11 @@ namespace GestionIntegralPBMI.Infraestructure.Data
 
                 entity.ToTable("CAT_INSTALACIONES");
 
-                entity.Property(e => e.ClaseDucto)
+                entity.Property(e => e.ClaveSapDucto)
                     .HasMaxLength(50)
                     .IsUnicode(false);
-                entity.Property(e => e.ClaveSAPDucto)
-                    .HasMaxLength(50)
+                entity.Property(e => e.CondicionFueraOperacion)
+                    .HasMaxLength(150)
                     .IsUnicode(false);
                 entity.Property(e => e.CondicionOperativa)
                     .HasMaxLength(50)
@@ -835,15 +919,13 @@ namespace GestionIntegralPBMI.Infraestructure.Data
                     .HasMaxLength(250)
                     .IsUnicode(false);
                 entity.Property(e => e.Destino)
-                    .HasMaxLength(50)
+                    .HasMaxLength(200)
                     .IsUnicode(false);
-                entity.Property(e => e.DucDDV)
-                    .HasMaxLength(50)
+                entity.Property(e => e.DiametroPulg).HasColumnType("decimal(10, 2)");
+                entity.Property(e => e.DuctoTipo)
+                    .HasMaxLength(30)
                     .IsUnicode(false);
                 entity.Property(e => e.EntidadFederativa)
-                    .HasMaxLength(50)
-                    .IsUnicode(false);
-                entity.Property(e => e.EspecificacionTuberia)
                     .HasMaxLength(50)
                     .IsUnicode(false);
                 entity.Property(e => e.FechaCreacion)
@@ -859,20 +941,19 @@ namespace GestionIntegralPBMI.Infraestructure.Data
                 entity.Property(e => e.Longitud)
                     .HasMaxLength(50)
                     .IsUnicode(false);
-                entity.Property(e => e.Municipio)
-                    .HasMaxLength(50)
+                entity.Property(e => e.LongitudClase12Km).HasColumnType("decimal(18, 6)");
+                entity.Property(e => e.LongitudKm).HasColumnType("decimal(18, 6)");
+                entity.Property(e => e.ManttoIntegralExterno)
+                    .HasMaxLength(30)
                     .IsUnicode(false);
                 entity.Property(e => e.NombreCortoInstalacion)
                     .HasMaxLength(50)
                     .IsUnicode(false);
-                entity.Property(e => e.NombreInstalacionDucto)
-                    .HasMaxLength(50)
-                    .IsUnicode(false);
                 entity.Property(e => e.Origen)
-                    .HasMaxLength(50)
+                    .HasMaxLength(200)
                     .IsUnicode(false);
-                entity.Property(e => e.Prioridad)
-                    .HasMaxLength(50)
+                entity.Property(e => e.PrioridadAtencionTecEcon)
+                    .HasMaxLength(120)
                     .IsUnicode(false);
                 entity.Property(e => e.Proceso)
                     .HasMaxLength(50)
@@ -880,21 +961,16 @@ namespace GestionIntegralPBMI.Infraestructure.Data
                 entity.Property(e => e.QuienAdministra)
                     .HasMaxLength(100)
                     .IsUnicode(false);
-                entity.Property(e => e.Relevancia)
-                    .HasMaxLength(50)
-                    .IsUnicode(false);
-                entity.Property(e => e.TipoDucto)
-                    .HasMaxLength(50)
+                entity.Property(e => e.RelevanciaEstrategica)
+                    .HasMaxLength(120)
                     .IsUnicode(false);
                 entity.Property(e => e.TipoInstalacion)
                     .HasMaxLength(50)
                     .IsUnicode(false);
-                entity.Property(e => e.TipoServicioDucto)
-                    .HasMaxLength(50)
-                    .IsUnicode(false);
-                entity.Property(e => e.TipoZonaDucto)
-                    .HasMaxLength(50)
-                    .IsUnicode(false);
+                entity.Property(e => e.TipoRegistro)
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasDefaultValue("INSTALACION");
                 entity.Property(e => e.UsuarioCreacion)
                     .HasMaxLength(100)
                     .IsUnicode(false);
@@ -904,8 +980,11 @@ namespace GestionIntegralPBMI.Infraestructure.Data
 
                 entity.HasOne(d => d.IdActivoNavigation).WithMany(p => p.CAT_INSTALACIONEs)
                     .HasForeignKey(d => d.IdActivo)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_CAT_INSTALACIONES_CAT_ACTIVO_PRODUCCION");
+
+                entity.HasOne(d => d.ServicioNavigation).WithMany(p => p.CAT_INSTALACIONEs)
+                    .HasForeignKey(d => d.Servicio)
+                    .HasConstraintName("FK_CAT_INSTALACIONES_CatTipoActivoMantenimiento");
             });
 
             modelBuilder.Entity<CAT_INSTALACION_K>(entity =>
@@ -1396,20 +1475,75 @@ namespace GestionIntegralPBMI.Infraestructure.Data
 
                 entity.ToTable("EQUIPOS");
 
+                entity.HasIndex(e => new { e.IdInstalacion, e.NumeroSAPEquipo }, "IX_EQUIPOS_IdInstalacion_NumeroSAP");
+
+                entity.HasIndex(e => e.NumeroSAPEquipo, "IX_EQUIPOS_NumeroSAPEquipo");
+
+                entity.Property(e => e.ActivoFijo)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.CampoClasif)
+                    .HasMaxLength(100)
+                    .IsUnicode(false);
+                entity.Property(e => e.CentroCosto)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.CentroPlanificacion)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.ClaseEquipo)
+                    .HasMaxLength(100)
+                    .IsUnicode(false);
                 entity.Property(e => e.CondicionOperativa)
                     .HasMaxLength(50)
                     .IsUnicode(false);
+                entity.Property(e => e.DenominacionSistema)
+                    .HasMaxLength(150)
+                    .IsUnicode(false);
+                entity.Property(e => e.DenominacionTipo)
+                    .HasMaxLength(100)
+                    .IsUnicode(false);
                 entity.Property(e => e.DescripcionEquipo)
                     .HasMaxLength(250)
+                    .IsUnicode(false);
+                entity.Property(e => e.Emplazamiento)
+                    .HasMaxLength(100)
+                    .IsUnicode(false);
+                entity.Property(e => e.EquipoSuperior)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.Fabricante)
+                    .HasMaxLength(150)
                     .IsUnicode(false);
                 entity.Property(e => e.FechaCreacion)
                     .HasDefaultValueSql("(getdate())")
                     .HasColumnType("datetime");
                 entity.Property(e => e.FechaModificacion).HasColumnType("datetime");
+                entity.Property(e => e.IndicadorABC)
+                    .HasMaxLength(10)
+                    .IsUnicode(false);
+                entity.Property(e => e.NumeroIdentificacionTecnica)
+                    .HasMaxLength(100)
+                    .IsUnicode(false);
                 entity.Property(e => e.NumeroSAPEquipo)
                     .HasMaxLength(50)
                     .IsUnicode(false);
+                entity.Property(e => e.NumeroSerie)
+                    .HasMaxLength(100)
+                    .IsUnicode(false);
+                entity.Property(e => e.PerfilCatalogo)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.StatusSistema)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
                 entity.Property(e => e.TagEquipo)
+                    .HasMaxLength(100)
+                    .IsUnicode(false);
+                entity.Property(e => e.TipoEquipoNombre)
+                    .HasMaxLength(150)
+                    .IsUnicode(false);
+                entity.Property(e => e.UbicacionTecnicaSistema)
                     .HasMaxLength(100)
                     .IsUnicode(false);
                 entity.Property(e => e.UsuarioCreacion)
@@ -1419,6 +1553,10 @@ namespace GestionIntegralPBMI.Infraestructure.Data
                     .HasMaxLength(100)
                     .IsUnicode(false);
 
+                entity.HasOne(d => d.AgrupadorDenominacionNavigation).WithMany(p => p.EQUIPOs)
+                    .HasForeignKey(d => d.AgrupadorDenominacion)
+                    .HasConstraintName("FK_EQUIPOS_CatTipoActivoMantenimiento");
+
                 entity.HasOne(d => d.IdActivoProduccionNavigation).WithMany(p => p.EQUIPOs)
                     .HasForeignKey(d => d.IdActivoProduccion)
                     .OnDelete(DeleteBehavior.ClientSetNull)
@@ -1426,13 +1564,16 @@ namespace GestionIntegralPBMI.Infraestructure.Data
 
                 entity.HasOne(d => d.IdInstalacionNavigation).WithMany(p => p.EQUIPOs)
                     .HasForeignKey(d => d.IdInstalacion)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_EQUIPOS_INSTALACIONES");
 
                 entity.HasOne(d => d.IdTipoEquipoNavigation).WithMany(p => p.EQUIPOs)
                     .HasForeignKey(d => d.IdTipoEquipo)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_EQUIPOS_TIPOS_EQUIPOS");
+                    .OnDelete(DeleteBehavior.SetNull)
+                    .HasConstraintName("FK_EQUIPOS_CatCategoria");
+
+                entity.HasOne(d => d.Niveles).WithMany(p => p.EQUIPOs)
+                    .HasForeignKey(d => d.NivelesId)
+                    .HasConstraintName("FK_EQUIPOS_NivelesEquipos");
             });
 
             modelBuilder.Entity<Menu>(entity =>
@@ -1484,6 +1625,15 @@ namespace GestionIntegralPBMI.Infraestructure.Data
                 entity.HasOne(d => d.IdActivoProduccionNavigation).WithMany(p => p.MontoPresupuestalActivos)
                     .HasForeignKey(d => d.IdActivoProduccion)
                     .HasConstraintName("FK_MontoPresupuestalActivos_CAT_ACTIVO_PRODUCCION");
+            });
+
+            modelBuilder.Entity<NivelesEquipo>(entity =>
+            {
+                entity.HasKey(e => e.IdNiveles);
+
+                entity.Property(e => e.Niveles)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
             });
 
             modelBuilder.Entity<Permiso>(entity =>
@@ -1590,6 +1740,169 @@ namespace GestionIntegralPBMI.Infraestructure.Data
                     .HasConstraintName("FK_RolUsuario_Usuario");
             });
 
+            modelBuilder.Entity<STG_EQUIPO>(entity =>
+            {
+                entity.HasKey(e => e.StgId).HasName("PK__STG_EQUI__5B9073A7329CF54A");
+
+                entity.ToTable("STG_EQUIPOS");
+
+                entity.Property(e => e.AGRUPADOR_DENOMINACIÓN)
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnName("AGRUPADOR DENOMINACIÓN");
+                entity.Property(e => e.ActivoFijo)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.Activo_fijo).HasColumnName("Activo fijo");
+                entity.Property(e => e.AgrupadorDenominacion)
+                    .HasMaxLength(150)
+                    .IsUnicode(false);
+                entity.Property(e => e.CampoClasif)
+                    .HasMaxLength(100)
+                    .IsUnicode(false);
+                entity.Property(e => e.Campo_clasif_)
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnName("Campo clasif.");
+                entity.Property(e => e.CentroCosto)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.CentroPlanificacion)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.Centro_coste).HasColumnName("Centro coste");
+                entity.Property(e => e.Centro_planif_).HasColumnName("Centro planif.");
+                entity.Property(e => e.ClaseEquipo)
+                    .HasMaxLength(100)
+                    .IsUnicode(false);
+                entity.Property(e => e.Clase_de_Equipo)
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnName("Clase de Equipo");
+                entity.Property(e => e.Column27)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.CondicionOperativa)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.Denomin_tipo)
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnName("Denomin.tipo");
+                entity.Property(e => e.DenominacionPerfilCatalogo)
+                    .HasMaxLength(150)
+                    .IsUnicode(false);
+                entity.Property(e => e.DenominacionSistema)
+                    .HasMaxLength(150)
+                    .IsUnicode(false);
+                entity.Property(e => e.DenominacionTipo)
+                    .HasMaxLength(100)
+                    .IsUnicode(false);
+                entity.Property(e => e.Denominación_Perfil_de_Catálogo)
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnName("Denominación Perfil de Catálogo");
+                entity.Property(e => e.Denominación_sistema)
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnName("Denominación sistema");
+                entity.Property(e => e.DescripcionEquipo)
+                    .HasMaxLength(250)
+                    .IsUnicode(false);
+                entity.Property(e => e.Emplazamiento)
+                    .HasMaxLength(100)
+                    .IsUnicode(false);
+                entity.Property(e => e.EquipoSuperior)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.Equipo_superior).HasColumnName("Equipo superior");
+                entity.Property(e => e.Fabr__Nº_serie)
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnName("Fabr. Nº-serie");
+                entity.Property(e => e.Fabricante)
+                    .HasMaxLength(150)
+                    .IsUnicode(false);
+                entity.Property(e => e.INSTALACIÓN)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.IdActivoProduccionTxt)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.IndicadorABC)
+                    .HasMaxLength(10)
+                    .IsUnicode(false);
+                entity.Property(e => e.Indicador_ABC)
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnName("Indicador ABC");
+                entity.Property(e => e.InstalacionNombre)
+                    .HasMaxLength(200)
+                    .IsUnicode(false);
+                entity.Property(e => e.LoadBatchId).HasDefaultValueSql("(newid())");
+                entity.Property(e => e.LoadDatetime)
+                    .HasPrecision(0)
+                    .HasDefaultValueSql("(sysutcdatetime())");
+                entity.Property(e => e.Niveles)
+                    .HasMaxLength(100)
+                    .IsUnicode(false);
+                entity.Property(e => e.NumeroIdentificacionTecnica)
+                    .HasMaxLength(100)
+                    .IsUnicode(false);
+                entity.Property(e => e.NumeroSAPEquipo)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.NumeroSerie)
+                    .HasMaxLength(100)
+                    .IsUnicode(false);
+                entity.Property(e => e.NºIdentif_técn_)
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnName("NºIdentif.técn.");
+                entity.Property(e => e.PerfilCatalogo)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.Perfil_catálogo)
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnName("Perfil catálogo");
+                entity.Property(e => e.RowHash).HasMaxLength(32);
+                entity.Property(e => e.SourceFile)
+                    .HasMaxLength(400)
+                    .IsUnicode(false);
+                entity.Property(e => e.SourceSheet)
+                    .HasMaxLength(128)
+                    .IsUnicode(false);
+                entity.Property(e => e.StatusSistema)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.Status_sistema)
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnName("Status sistema");
+                entity.Property(e => e.TipoEquipoNombre)
+                    .HasMaxLength(150)
+                    .IsUnicode(false);
+                entity.Property(e => e.Tipo_de_equipo)
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnName("Tipo de equipo");
+                entity.Property(e => e.UTInstalacion)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.UT_instalacion)
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnName("UT instalacion");
+                entity.Property(e => e.Ubicac_técnica_sistema)
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnName("Ubicac.técnica sistema");
+                entity.Property(e => e.UbicacionTecnicaSistema)
+                    .HasMaxLength(100)
+                    .IsUnicode(false);
+            });
+
             modelBuilder.Entity<Usuario>(entity =>
             {
                 entity.HasKey(e => e.IdUsuario).HasName("PK__Usuario__5B65BF97598B336B");
@@ -1612,6 +1925,10 @@ namespace GestionIntegralPBMI.Infraestructure.Data
                 entity.Property(e => e.PemexId).HasMaxLength(50);
                 entity.Property(e => e.UsuarioCreacion).HasMaxLength(100);
                 entity.Property(e => e.UsuarioModificacion).HasMaxLength(100);
+
+                entity.HasOne(d => d.AspNetUser).WithMany(p => p.Usuarios)
+                    .HasForeignKey(d => d.AspNetUserId)
+                    .HasConstraintName("FK_Usuario_AspNetUsers");
 
                 entity.HasOne(d => d.IdPersonaNavigation).WithMany(p => p.Usuarios)
                     .HasForeignKey(d => d.IdPersona)
@@ -1640,10 +1957,176 @@ namespace GestionIntegralPBMI.Infraestructure.Data
                 entity.Property(e => e.Nivel_Usuario).HasMaxLength(100);
             });
 
-          
+            modelBuilder.Entity<VW_CONTRATOS_COMPLETO>(entity =>
+            {
+                entity
+                    .HasNoKey()
+                    .ToView("VW_CONTRATOS_COMPLETO");
+
+                entity.Property(e => e.Comentarios)
+                    .HasMaxLength(500)
+                    .IsUnicode(false);
+                entity.Property(e => e.Compania)
+                    .HasMaxLength(250)
+                    .IsUnicode(false);
+                entity.Property(e => e.DescripcionContrato)
+                    .HasMaxLength(500)
+                    .IsUnicode(false);
+                entity.Property(e => e.DisponibleMN).HasColumnType("decimal(18, 2)");
+                entity.Property(e => e.DisponiblePorcentaje).HasColumnType("decimal(5, 2)");
+                entity.Property(e => e.DisponibleUSD).HasColumnType("decimal(18, 2)");
+                entity.Property(e => e.Especialidad)
+                    .HasMaxLength(200)
+                    .IsUnicode(false);
+                entity.Property(e => e.EstatusContrato)
+                    .HasMaxLength(100)
+                    .IsUnicode(false);
+                entity.Property(e => e.FechaCreacion).HasColumnType("datetime");
+                entity.Property(e => e.Gerencia)
+                    .HasMaxLength(150)
+                    .IsUnicode(false);
+                entity.Property(e => e.MontoEjercidoMN).HasColumnType("decimal(18, 2)");
+                entity.Property(e => e.MontoEjercidoUSD).HasColumnType("decimal(18, 2)");
+                entity.Property(e => e.MontoMaximoActualMN).HasColumnType("decimal(18, 2)");
+                entity.Property(e => e.MontoMaximoActualUSD).HasColumnType("decimal(18, 2)");
+                entity.Property(e => e.MontoMaximoContratadoMN).HasColumnType("decimal(18, 2)");
+                entity.Property(e => e.MontoMaximoContratadoUSD).HasColumnType("decimal(18, 2)");
+                entity.Property(e => e.MontoMinimoContratadoMN).HasColumnType("decimal(18, 2)");
+                entity.Property(e => e.MontoMinimoContratadoUSD).HasColumnType("decimal(18, 2)");
+                entity.Property(e => e.NumeroContrato)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.NumeroIniciativa)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.NumeroSAPConsulta)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.ResidenciaAdministrativa)
+                    .HasMaxLength(150)
+                    .IsUnicode(false);
+                entity.Property(e => e.UsuarioCreacion)
+                    .HasMaxLength(100)
+                    .IsUnicode(false);
+            });
+
+            modelBuilder.Entity<V_FORMATO_PBI_COMPLETO>(entity =>
+            {
+                entity
+                    .HasNoKey()
+                    .ToView("V_FORMATO_PBI_COMPLETO");
+
+                entity.Property(e => e.ActivoProduccion)
+                    .HasMaxLength(150)
+                    .IsUnicode(false);
+                entity.Property(e => e.ActivoProduccionDescripcion)
+                    .HasMaxLength(250)
+                    .IsUnicode(false);
+                entity.Property(e => e.ClavePrograma)
+                    .HasMaxLength(20)
+                    .IsUnicode(false);
+                entity.Property(e => e.ClaveTipoObjeto)
+                    .HasMaxLength(20)
+                    .IsUnicode(false);
+                entity.Property(e => e.CondicionOperativa)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.CostoTotalAnual).HasColumnType("decimal(18, 2)");
+                entity.Property(e => e.CostoTotalTarea).HasColumnType("decimal(18, 2)");
+                entity.Property(e => e.CostoUnitarioActividad).HasColumnType("decimal(18, 2)");
+                entity.Property(e => e.DescripcionActividadGAE)
+                    .HasMaxLength(150)
+                    .IsUnicode(false);
+                entity.Property(e => e.DescripcionActividadPrincipal)
+                    .HasMaxLength(250)
+                    .IsUnicode(false);
+                entity.Property(e => e.DescripcionContrato)
+                    .HasMaxLength(500)
+                    .IsUnicode(false);
+                entity.Property(e => e.DescripcionEquipo)
+                    .HasMaxLength(250)
+                    .IsUnicode(false);
+                entity.Property(e => e.DescripcionEspecialidad)
+                    .HasMaxLength(150)
+                    .IsUnicode(false);
+                entity.Property(e => e.DescripcionFaseObra)
+                    .HasMaxLength(150)
+                    .IsUnicode(false);
+                entity.Property(e => e.DescripcionFrecuencia)
+                    .HasMaxLength(150)
+                    .IsUnicode(false);
+                entity.Property(e => e.DescripcionInstalacionK)
+                    .HasMaxLength(150)
+                    .IsUnicode(false);
+                entity.Property(e => e.DescripcionInstalacionSAP)
+                    .HasMaxLength(250)
+                    .IsUnicode(false);
+                entity.Property(e => e.DescripcionIntervencionPozo)
+                    .HasMaxLength(150)
+                    .IsUnicode(false);
+                entity.Property(e => e.DescripcionPrograma)
+                    .HasMaxLength(250)
+                    .IsUnicode(false);
+                entity.Property(e => e.DescripcionResponsableActividad)
+                    .HasMaxLength(150)
+                    .IsUnicode(false);
+                entity.Property(e => e.DescripcionResponsableContrato)
+                    .HasMaxLength(150)
+                    .IsUnicode(false);
+                entity.Property(e => e.DescripcionSubactividad)
+                    .HasMaxLength(250)
+                    .IsUnicode(false);
+                entity.Property(e => e.DescripcionTipoMantenimiento)
+                    .HasMaxLength(150)
+                    .IsUnicode(false);
+                entity.Property(e => e.DescripcionTipoObjeto)
+                    .HasMaxLength(250)
+                    .IsUnicode(false);
+                entity.Property(e => e.DescripcionTipoObra)
+                    .HasMaxLength(150)
+                    .IsUnicode(false);
+                entity.Property(e => e.Estatus)
+                    .HasMaxLength(20)
+                    .IsUnicode(false);
+                entity.Property(e => e.FechaCreacion).HasColumnType("datetime");
+                entity.Property(e => e.FechaModificacion).HasColumnType("datetime");
+                entity.Property(e => e.IdAnomalia)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.IdHIM)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.IdInstalacionUT)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.NumeroContrato)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.NumeroPlanSAP)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.NumeroSAPEquipo)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.Subdireccion)
+                    .HasMaxLength(250)
+                    .IsUnicode(false);
+                entity.Property(e => e.TagEquipo)
+                    .HasMaxLength(100)
+                    .IsUnicode(false);
+                entity.Property(e => e.UsuarioCreacion)
+                    .HasMaxLength(100)
+                    .IsUnicode(false);
+                entity.Property(e => e.UsuarioModificacion)
+                    .HasMaxLength(100)
+                    .IsUnicode(false);
+            });
+
+
         }
 
-        
+      
+
     }
 
 }

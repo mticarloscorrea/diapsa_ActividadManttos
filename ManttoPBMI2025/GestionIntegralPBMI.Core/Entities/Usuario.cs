@@ -37,6 +37,8 @@ public partial class Usuario
 
     public string? UsuarioModificacion { get; set; }
 
+    public virtual AspNetUser? AspNetUser { get; set; }
+
     public virtual Persona? IdPersonaNavigation { get; set; }
 
     public virtual ICollection<RolUsuario> RolUsuarios { get; set; } = new List<RolUsuario>();

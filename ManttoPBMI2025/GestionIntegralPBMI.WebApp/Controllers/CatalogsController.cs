@@ -337,7 +337,7 @@ namespace GestionIntegralPBMI.WebApp.Controllers
                     idTipoEquipo = x.IdTipoEquipo,
                     idActivoProduccion = x.IdActivoProduccion,
                     instalacionNombre = x.IdInstalacionNavigation != null ? x.IdInstalacionNavigation.DescripcionInstalacionSAP : "",
-                    tipoEquipoNombre = x.IdTipoEquipoNavigation != null ? x.IdTipoEquipoNavigation.DescripcionTipoEquipo : "",
+                    tipoEquipoNombre = x.IdTipoEquipoNavigation != null ? x.IdTipoEquipoNavigation.Nombre : "",
                     activoProduccionNombre = x.IdActivoProduccionNavigation != null ? x.IdActivoProduccionNavigation.DescripcionActivo : ""
                 });
                 return Json(result);
