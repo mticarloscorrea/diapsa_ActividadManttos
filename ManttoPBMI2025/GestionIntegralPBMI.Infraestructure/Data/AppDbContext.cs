@@ -34,19 +34,19 @@ namespace GestionIntegralPBMI.Infraestructure.Data
 
         public virtual DbSet<ActividadFrecuencium> ActividadFrecuencia { get; set; }
 
-        public virtual DbSet<AspNetRole> AspNetRoles { get; set; }
+        //public virtual DbSet<AspNetRole> AspNetRoles { get; set; }
 
-        public virtual DbSet<AspNetRoleClaim> AspNetRoleClaims { get; set; }
+        //public virtual DbSet<AspNetRoleClaim> AspNetRoleClaims { get; set; }
 
-        public virtual DbSet<AspNetUser> AspNetUsers { get; set; }
+        //public virtual DbSet<AspNetUser> AspNetUsers { get; set; }
 
-        public virtual DbSet<AspNetUserClaim> AspNetUserClaims { get; set; }
+        //public virtual DbSet<AspNetUserClaim> AspNetUserClaims { get; set; }
 
-        public virtual DbSet<AspNetUserLogin> AspNetUserLogins { get; set; }
+        //public virtual DbSet<AspNetUserLogin> AspNetUserLogins { get; set; }
 
-        public virtual DbSet<AspNetUserRole> AspNetUserRoles { get; set; }
+        //public virtual DbSet<AspNetUserRole> AspNetUserRoles { get; set; }
 
-        public virtual DbSet<AspNetUserToken> AspNetUserTokens { get; set; }
+        //public virtual DbSet<AspNetUserToken> AspNetUserTokens { get; set; }
 
         public virtual DbSet<Autorizacion> Autorizacions { get; set; }
 
@@ -170,6 +170,7 @@ namespace GestionIntegralPBMI.Infraestructure.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
             modelBuilder.UseCollation("SQL_Latin1_General_CP1_CI_AS");
 
             modelBuilder.Entity<ACTIVIDADES_DETALLE>(entity =>

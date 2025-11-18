@@ -821,7 +821,7 @@ namespace GestionIntegralPBMI.Infraestructure.Repositories.ActividadPBMI
                                 dataPBMI.idInstalacion = catInstalacion.IdInstalacion;
                                 var grupoInstalacion = listGrupoInstalacion.Where(f => f.idGrupoInstalacionEquipo == catInstalacion.IdGrupoInstalacion).FirstOrDefault();
                                 dataPBMI.idGrupoInstalacion = catInstalacion.IdGrupoInstalacion;
-                                dataPBMI.descripcionGrupoInstalacion = grupoInstalacion!.descripcionGrupoInstalacionEquipo;
+                               // dataPBMI.descripcionGrupoInstalacion = grupoInstalacion!.descripcionGrupoInstalacionEquipo;
                             }
                             else
                             {
@@ -853,7 +853,7 @@ namespace GestionIntegralPBMI.Infraestructure.Repositories.ActividadPBMI
                                 dataPBMI.idInstalacion = catInstalacion.IdInstalacion;
                                 var grupoInstalacion = listGrupoInstalacion.Where(f => f.idGrupoInstalacionEquipo == catInstalacion.IdGrupoInstalacion).FirstOrDefault();
                                 dataPBMI.idGrupoInstalacion = catInstalacion.IdGrupoInstalacion;
-                                dataPBMI.descripcionGrupoInstalacion = grupoInstalacion!.descripcionGrupoInstalacionEquipo;
+                              //  dataPBMI.descripcionGrupoInstalacion = grupoInstalacion!.descripcionGrupoInstalacionEquipo;
                             }
                             else
                             {
@@ -987,13 +987,21 @@ namespace GestionIntegralPBMI.Infraestructure.Repositories.ActividadPBMI
                         dataPBMI.planSAP = worksheet.Cells[row, 13].Text;
 
                         // Obtener catalogo tipo anomalia
+                        try
+                        {
+
+                     
                         dataPBMI.descripcionTipoAnomaria = worksheet.Cells[row, 15].Text;
                         var catTipoAnomalia = listTipoAnomalia.Where(f => f.descripcionTiposAnomalias == dataPBMI.descripcionTipoAnomaria).FirstOrDefault();
                         if (null != catTipoAnomalia)
                         {
                             dataPBMI.idTipoAnomalia = catTipoAnomalia.idTipoAnomalia;
                         }
+                        }
+                        catch (Exception ex)
+                        {
 
+                        }
                         // Obtener catalogo clasificacion actividad
                         dataPBMI.descripcionClasificacionActividad = worksheet.Cells[row, 14].Text;
                         var catClaActividad = listCatClaActividades.Where(f => f.descripcionClasificacionActividad == dataPBMI.descripcionClasificacionActividad).FirstOrDefault();
@@ -1003,22 +1011,22 @@ namespace GestionIntegralPBMI.Infraestructure.Repositories.ActividadPBMI
 
                             if (catClaActividad.tieneAnomalia == 1)
                             {
-                                if (catTipoAnomalia.idClasificacionActividad != dataPBMI.idClasificacionActividad)
-                                {
-                                    ActividadPBMIValidationFile dataError = new ActividadPBMIValidationFile
-                                    {
-                                        Registro = row,
-                                        Campo = "Catalogo Tipo Anomalia",
-                                        Activo = dataPBMI.DescripcionActivo,
-                                        Region = catActivoProduccion.SubdireccionId.ToString(),
-                                        ANIO = dataPBMI.anioEjecucion.ToString()!,
-                                        Frecuencia = dataPBMI.frecuenciaDescGAM,
-                                        Mensaje = "Este tipo de anomalia no corresponde a la clasificacion de la actividad " + dataPBMI.descripcionTipoAnomaria
-                                    };
+                                //if (catTipoAnomalia.idClasificacionActividad != dataPBMI.idClasificacionActividad)
+                                //{
+                                //    ActividadPBMIValidationFile dataError = new ActividadPBMIValidationFile
+                                //    {
+                                //        Registro = row,
+                                //        Campo = "Catalogo Tipo Anomalia",
+                                //        Activo = dataPBMI.DescripcionActivo,
+                                //        Region = catActivoProduccion.SubdireccionId.ToString(),
+                                //        ANIO = dataPBMI.anioEjecucion.ToString()!,
+                                //        Frecuencia = dataPBMI.frecuenciaDescGAM,
+                                //        Mensaje = "Este tipo de anomalia no corresponde a la clasificacion de la actividad " + dataPBMI.descripcionTipoAnomaria
+                                //    };
 
-                                    validation.Add(dataError);
+                                //    validation.Add(dataError);
 
-                                }
+                                //}
                             }
 
                         }
